@@ -245,11 +245,12 @@ ${f.prerequis ? `<h2>Public et prérequis</h2>${paragraphes(f.prerequis)}` : ''}
       return `${court(p.nom, 44)} | OrthoConnect`;
     })();
     const jsonld = [
+      // Pas de type Product : Google l'exige avec un prix, un avis ou une note, que
+      // nous n'avons pas (tarif sur demande). WebPage ne produit aucune erreur.
       {
-        '@context': 'https://schema.org', '@type': 'Product',
-        name: p.nom, description: p.presentation || p.accroche,
-        category: c?.libelle, ...(f ? { brand: { '@type': 'Brand', name: f.nom } } : {}),
-        ...(p.pays_production ? { countryOfOrigin: p.pays_production } : {}),
+        '@context': 'https://schema.org', '@type': 'WebPage',
+        name: p.nom, description: p.presentation || p.accroche, inLanguage: 'fr',
+        about: { '@type': 'Thing', name: p.nom, description: p.accroche || p.presentation },
       },
       fil([['Accueil', '/'], ['Matériel', '/produits'], [p.nom, ch]]),
     ];

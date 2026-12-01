@@ -3076,7 +3076,7 @@
 </style>
 <link rel="stylesheet" href="/assets/oc-app.css">
 <script src="/assets/oc-art.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Mini Sprint II","description":"Bracket de la famille Sprint de Forestadent, fabriqué en une seule pièce d'acier inoxydable médical sans nickel. Plus petit et plus bas que le Sprint II, il conserve des ailettes profondes pour la double ligature et les élastiques, et un repère de ligne médiane continu pour faciliter le positionnement.","category":"Bracket","countryOfOrigin":"Allemagne"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mini Sprint II","description":"Bracket de la famille Sprint de Forestadent, fabriqué en une seule pièce d'acier inoxydable médical sans nickel. Plus petit et plus bas que le Sprint II, il conserve des ailettes profondes pour la double ligature et les élastiques, et un repère de ligne médiane continu pour faciliter le positionnement.","inLanguage":"fr","about":{"@type":"Thing","name":"Mini Sprint II","description":"Bracket métallique monobloc, version plus petite et plus discrète du Sprint II."}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://orthoconnect.fr/"},{"@type":"ListItem","position":2,"name":"Matériel","item":"https://orthoconnect.fr/produits"},{"@type":"ListItem","position":3,"name":"Mini Sprint II","item":"https://orthoconnect.fr/produits/mini-sprint-ii"}]}</script>
 <style>#seo-snapshot{display:none}</style>
 <noscript><style>#seo-snapshot{display:block;max-width:760px;margin:0 auto;padding:24px;font:16px/1.6 system-ui,sans-serif}.page{display:none!important}</style></noscript>
@@ -9607,33 +9607,13 @@ async function confirmerDemandeProduit() {
 // croiront.
 
 function ficheProduitJsonLd(p) {
-  const cat = categorieProduit(p.categorie);
-  const f = p.fournisseurs || null;
-
-  const fiche = { '@context': 'https://schema.org', '@type': 'Product', name: p.nom || '' };
-  if (p.presentation) fiche.description = p.presentation;
-  if (f && f.nom) fiche.brand = { '@type': 'Brand', name: f.nom };
-  if (cat || p.categorie) fiche.category = cat ? cat.libelle : p.categorie;
-
-  // Les memes champs que la fiche a l'ecran, dans le meme ordre, sans
-  // les vides. Le libelle, jamais la cle : additionalProperty se lit.
-  const champs = cat && Array.isArray(cat.champs) ? cat.champs : [];
-  const valeurs = p.caracteristiques || {};
-  const proprietes = [];
-
-  champs.forEach(ch => {
-    const v = valeurs[ch.cle];
-    if (!valeurRemplie(v)) return;
-    proprietes.push({
-      '@type': 'PropertyValue',
-      name: ch.libelle,
-      value: Array.isArray(v)
-        ? v.filter(x => String(x == null ? '' : x).trim() !== '').join(', ')
-        : String(v)
-    });
-  });
-
-  if (proprietes.length) fiche.additionalProperty = proprietes;
+  // Pas de type Product : Google l'exige avec un prix, un avis ou une note, que
+  // nous n'avons pas (tarif sur demande). WebPage ne produit aucune erreur.
+  const fiche = { '@context': 'https://schema.org', '@type': 'WebPage', name: p.nom || '', inLanguage: 'fr' };
+  const texte = p.presentation || p.accroche || '';
+  if (texte) fiche.description = texte;
+  fiche.about = { '@type': 'Thing', name: p.nom || '' };
+  if (texte) fiche.about.description = texte;
   return fiche;
 }
 
