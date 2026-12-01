@@ -3420,8 +3420,8 @@
   <section class="lp-hero">
     <div class="container lp-hero-grille">
       <div>
-        <h1>Se former, s'équiper, recruter, <em>entre confrères.</em></h1>
-        <p class="lp-hero-sous">Formations, produits, congrès et postes en orthodontie : tout ce qu'il faut à un cabinet, au même endroit.</p>
+        <h1>Formez-vous, équipez-vous, recrutez. <em>Sans prise de tête.</em></h1>
+        <p class="lp-hero-sous">Formations, produits, congrès et postes en orthodontie : tout est là, à portée de clic.</p>
         <div class="lp-recherche landing-visiteur" id="lpRecherche">
           <label class="lp-recherche-label" for="lpRechercheNom">Orthodontiste ? Retrouvez votre fiche</label>
           <div class="lp-recherche-champ">
@@ -3487,7 +3487,7 @@
           <div class="oc-rubrique-corps"><h3>Congrès</h3><p>SFODF, CEO, EOS : les rendez-vous de l'année avec leurs dates et leurs lieux.</p><span class="oc-rubrique-lien">Voir le calendrier &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-emploi" href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">
-          <div class="oc-carte-visuel oc-rub-photo" style="--photo:url('https://images.unsplash.com/photo-1643660527098-559f89e45a92?w=700&q=65&auto=format&fit=crop')"></div>
+          <div class="oc-carte-visuel oc-rub-photo" style="--photo:url('https://images.unsplash.com/photo-1663755787934-3742b0f5983a?w=700&q=65&auto=format&fit=crop')"></div>
           <div class="oc-rubrique-corps"><h3>Emploi</h3><p>Collaborations, remplacements, assistanat : les annonces de cabinets, publiées avec leur accord.</p><span class="oc-rubrique-lien">Voir les offres &rarr;</span></div>
         </a>
       </div>
@@ -9416,8 +9416,13 @@ function renderDetailProduit(p) {
   const initiales = (nomFournisseur || p.nom || '').split(' ').filter(Boolean)
     .map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const tuileVisuel = visuel
-    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer"></div>`
-    : '';
+    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fiche-visuel-marque');this.replaceWith(document.createTextNode(this.alt))"></div>`
+    : `<div class="fiche-visuel fiche-visuel-marque">${esc(nomFournisseur || p.nom || '')}</div>`;
+  const fait = (l, v) => valeurRemplie(v) ? `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>` : '';
+  const lateral = `<div class="fiche-bref"><h3>En bref</h3><dl>`
+    + fait('Catégorie', cat ? cat.libelle : p.categorie) + fait('Fabricant', nomFournisseur)
+    + fait('Production', p.pays_production) + fait('Marquage CE', p.marquage_ce)
+    + `</dl>${f && f.partenaire ? '<span class="badge badge-pro">Partenaire OrthoConnect</span>' : ''}</div>`;
 
   const site = f ? urlHttp(f.site_url) : null;
   const secondaires = renderCoeurInteret('produit', p.id) + (site
@@ -9435,10 +9440,8 @@ function renderDetailProduit(p) {
     source: nomFournisseur,
     accroche: p.accroche,
     visuel: tuileVisuel,
-    infos: [
-      { libelle: 'Pays de production', valeur: p.pays_production },
-      { libelle: 'Marquage CE', valeur: p.marquage_ce }
-    ],
+    lateral,
+    infos: [],
     idBarre: 'produitAction',
     secondaires,
     sections: [
@@ -9813,12 +9816,12 @@ function renderFiche(o) {
     </div>
   </section>
   ${sections.length ? `<section class="fiche-corps">
-    <div class="container"><div class="fiche-colonne">
+    <div class="container"><div class="fiche-grille${o.lateral ? ' avec-lateral' : ''}"><div class="fiche-colonne">
       ${sections.map(x => `<div class="fiche-section"${x.id ? ` id="${esc(x.id)}"` : ''}>
         ${x.titre ? `<h2>${esc(x.titre)}</h2>` : ''}
         ${x.contenu}
       </div>`).join('')}
-    </div></div>
+    </div>${o.lateral ? `<aside class="fiche-lateral">${o.lateral}</aside>` : ''}</div></div>
   </section>` : ''}
   ${sim.length ? `<section class="fiche-similaires">
     <div class="container">
@@ -10016,7 +10019,7 @@ function renderDetailFormation(f, sections, sessions) {
   const texte = v => valeurRemplie(v) ? `<div class="fiche-texte">${esc(v)}</div>` : '';
 
   document.getElementById('ficheFormation').innerHTML = renderFiche({
-    fond: ocPhotoFormation(f.id, 1600),
+    fond: ocPhotoFormation(f, 1600, nomOrganisme(f)),
     retour: { chemin: '/formations', libelle: 'Retour aux formations' },
     pastilles,
     titre: f.titre,

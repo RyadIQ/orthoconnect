@@ -320,3 +320,45 @@ body { background: var(--oc-ivoire); color: var(--oc-texte); }
   .oc-hero-carte { aspect-ratio: 4 / 3; }
   .lp-chiffres { background-position: center; background-size: auto 100%; }
 }
+
+/* ───────── v3.2 ───────── */
+/* Hero : fond sombre et photo */
+.lp-hero { background: linear-gradient(115deg, rgba(10,31,58,.96) 0%, rgba(15,43,77,.9) 48%, rgba(0,114,126,.78) 100%), url('https://images.unsplash.com/photo-1777443726993-8f9c8e96e46e?w=1800&q=60&auto=format&fit=crop') center / cover no-repeat, var(--oc-marine); color: #fff; padding: 64px 0 56px; }
+.lp-hero h1 { color: #fff; }
+.lp-hero h1 em { color: #5FE3EE; }
+.lp-hero-sous { color: rgba(255,255,255,.9); }
+.lp-hero .btn-outline-white { border-color: rgba(255,255,255,.75); color: #fff; }
+/* Carte : compteur et bouton */
+.oc-carte-compteur { background: #fff; color: var(--oc-marine); border-radius: 16px; padding: 12px 18px 12px 16px; border-left: 5px solid var(--oc-turq-v); max-width: 230px; }
+.oc-carte-compteur b { color: var(--oc-marine); }
+.oc-carte-compteur span { color: var(--oc-doux); font-weight: 600; }
+.oc-carte-bouton { background: var(--oc-marine) !important; color: #fff !important; border: 0; border-radius: 12px; padding: 12px 20px; font-weight: 700; }
+.oc-carte-bouton:hover { background: var(--oc-turq) !important; }
+/* Cabinet interactif : plus petit, centré */
+#cabinet .container > .lp-titre, #cabinet .container > .lp-intro { text-align: center; }
+#cabinet .lp-titre { font-size: 30px; }
+#cabinet .cab-zone { max-width: 820px; margin: 0 auto; }
+#cabinet { padding: 48px 0 56px; }
+/* Fiche : deux colonnes, sections en cartes */
+.fiche-corps { background: var(--oc-ivoire); padding: 36px 0 64px; }
+.fiche-grille { display: block; }
+.fiche-grille.avec-lateral { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.fiche-grille .fiche-colonne { max-width: none; }
+.fiche-section { background: #fff; border: 0 !important; border-radius: 18px; padding: 26px 30px !important; margin-bottom: 18px; box-shadow: var(--oc-ombre); }
+.fiche-section > h2 { display: flex; align-items: center; gap: 10px; font-size: 22px !important; }
+.fiche-section > h2::before { content: ''; width: 5px; height: 22px; border-radius: 3px; background: var(--oc-turq-v); }
+.fiche-lateral { position: sticky; top: 90px; }
+.fiche-bref { background: var(--oc-marine); color: #fff; border-radius: 18px; padding: 24px; box-shadow: var(--oc-ombre-haut); }
+.fiche-bref h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #7FE3EE; margin-bottom: 14px; }
+.fiche-bref dl > div { padding: 11px 0; border-top: 1px solid rgba(255,255,255,.14); }
+.fiche-bref dl > div:first-child { border-top: 0; }
+.fiche-bref dt { font-size: 12px; color: rgba(255,255,255,.65); }
+.fiche-bref dd { font-size: 16px; font-weight: 700; color: #fff; margin: 2px 0 0; }
+.fiche-bref .badge { margin-top: 12px; display: inline-block; }
+.fiche-visuel-marque { display: flex; align-items: center; justify-content: center; text-align: center; padding: 18px; font-weight: 800; font-size: 26px; letter-spacing: -.3px; color: #fff; background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,255,255,.35) !important; backdrop-filter: blur(4px); box-shadow: none !important; }
+.fiche-visuel { width: 360px; height: 230px; }
+.fiche-visuel img { padding: 14px; box-sizing: border-box; }
+@media (max-width: 960px) { .fiche-grille.avec-lateral { grid-template-columns: 1fr; } .fiche-lateral { position: static; order: -1; } }
+/* Emploi : bandeau avec photo */
+#page-annonce .detail-hero { background: linear-gradient(100deg, rgba(15,43,77,.94) 0%, rgba(15,43,77,.8) 55%, rgba(0,114,126,.5) 100%), url('https://images.unsplash.com/photo-1663755787934-3742b0f5983a?w=1600&q=65&auto=format&fit=crop') center / cover no-repeat, var(--oc-marine); }
+#page-emploi .page-hero { --ph: url('https://images.unsplash.com/photo-1663755787934-3742b0f5983a?w=1600&q=65&auto=format&fit=crop'); }
