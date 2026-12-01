@@ -10016,6 +10016,7 @@ function renderDetailFormation(f, sections, sessions) {
     pastilles,
     titre: f.titre,
     source: nomOrganisme(f),
+    visuel: `<div class="fiche-visuel" aria-hidden="true">${ocArtFormation(Number(f.id))}</div>`,
     infos,
     action,
     secondaires,
