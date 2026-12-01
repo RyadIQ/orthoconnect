@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://uiotjxqpitikkkiihupu.supabase.co" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OrthoConnect","url":"https://orthoconnect.fr","logo":"https://orthoconnect.fr/favicon-512.png","email":"contact@orthoconnect.fr"}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -3422,8 +3422,8 @@
   <section class="lp-hero">
     <div class="container lp-hero-grille">
       <div>
-        <h1>Se former, s'équiper, recruter, <em>entre confrères.</em></h1>
-        <p class="lp-hero-sous">Formations, produits, congrès et postes en orthodontie : tout ce qu'il faut à un cabinet, au même endroit.</p>
+        <h1>Formez-vous, équipez-vous, recrutez. <em>Sans prise de tête.</em></h1>
+        <p class="lp-hero-sous">Formations, produits, congrès et postes en orthodontie : tout est là, à portée de clic.</p>
         <div class="lp-recherche landing-visiteur" id="lpRecherche">
           <label class="lp-recherche-label" for="lpRechercheNom">Orthodontiste ? Retrouvez votre fiche</label>
           <div class="lp-recherche-champ">
@@ -3439,6 +3439,14 @@
           <a class="btn btn-turquoise landing-connecte" href="/mon-espace" onclick="return lienInterne(event, () => showPage('dashboard'))">Aller à mon espace</a>
           <a class="btn btn-outline-white" href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Voir les formations</a>
         </div>
+      </div>
+      <div class="oc-hero-visuel" id="lpApercu">
+        <div class="oc-hero-haut">
+          <div class="oc-hero-cadre oc-hero-carte" id="ocHeroCarte" role="img" aria-label="Carte de France des orthodontistes référencés"></div>
+          <div class="oc-carte-compteur"><b id="ocCarteTotal">&nbsp;</b><span>orthodontistes référencés</span></div>
+          <a class="btn oc-carte-bouton" href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Explorer la carte</a>
+        </div>
+        <div class="oc-bientot" id="ocBientot" hidden></div>
       </div>
     </div>
   </section>
@@ -3472,22 +3480,26 @@
       <p class="oc-rubriques-intro">Quatre rubriques pour s'informer, comparer et recruter.</p>
       <div class="oc-rubriques-grille">
         <a class="oc-rubrique lp-u-formations" href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">
+          <div class="oc-carte-visuel oc-rub-photo" style="--photo:url('https://images.unsplash.com/photo-1720685193964-4529228a33c1?w=700&q=65&auto=format&fit=crop')"></div>
           <div class="oc-rubrique-corps"><h3>Formations</h3><p>Aligneurs, ONM, biomécanique, autoligaturants : organismes, dates et sessions à venir.</p><span class="oc-rubrique-lien">Voir les formations &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-produits" href="/produits" onclick="return lienInterne(event, () => showPage('produits'))">
+          <div class="oc-carte-visuel oc-rub-photo" style="--photo:url('https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=700&q=65&auto=format&fit=crop')"></div>
           <div class="oc-rubrique-corps"><h3>Produits</h3><p>Aligneurs, brackets, caméras intra-orales, logiciels : leurs caractéristiques côte à côte.</p><span class="oc-rubrique-lien">Comparer les produits &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-congres" href="/congres" onclick="return lienInterne(event, () => showPage('congres'))">
+          <div class="oc-carte-visuel oc-rub-photo" style="--photo:url('https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=700&q=65&auto=format&fit=crop')"></div>
           <div class="oc-rubrique-corps"><h3>Congrès</h3><p>SFODF, CEO, EOS : les rendez-vous de l'année avec leurs dates et leurs lieux.</p><span class="oc-rubrique-lien">Voir le calendrier &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-emploi" href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">
+          <div class="oc-carte-visuel oc-rub-photo" style="--photo:url('https://images.unsplash.com/photo-1663755787934-3742b0f5983a?w=700&q=65&auto=format&fit=crop')"></div>
           <div class="oc-rubrique-corps"><h3>Emploi</h3><p>Collaborations, remplacements, assistanat : les annonces de cabinets, publiées avec leur accord.</p><span class="oc-rubrique-lien">Voir les offres &rarr;</span></div>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="lp-section lp-fond-turquoise cab" id="cabinet" hidden aria-labelledby="cabTitre">
+  <section class="lp-section lp-fond-turquoise cab" id="cabinet" aria-labelledby="cabTitre">
     <div class="container">
       <h2 class="lp-titre" id="cabTitre">Visitez le cabinet</h2>
       <p class="lp-intro">Cliquez sur un objet du cabinet : la plateforme s'ouvre là où vous en avez besoin.</p>
@@ -9288,10 +9300,6 @@ function renderFormationsDB(data) {
           ? '<span class="formation-tarif-oc">Tarif préférentiel OrthoConnect</span>'
           : ''}
         ${renderCoeurInteret('formation', f.id)}
-        <button class="btn ${savedIds.includes(f.id) ? 'btn-outline' : 'btn-turquoise'} btn-sm"
-                onclick="event.stopPropagation(); saveFormation(${f.id})">
-          ${savedIds.includes(f.id) ? '✓ Enregistrée' : 'Enregistrer'}
-        </button>
       </div>
     </article>`;
   }).join('');
@@ -9413,28 +9421,31 @@ function renderDetailProduit(p) {
   const initiales = (nomFournisseur || p.nom || '').split(' ').filter(Boolean)
     .map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const tuileVisuel = visuel
-    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer"></div>`
+    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer" onerror="this.closest('.fiche-visuel').remove()"></div>`
     : '';
+  const fait = (l, v) => valeurRemplie(v) ? `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>` : '';
+  const lateral = `<div class="fiche-bref"><h3>En bref</h3><dl>`
+    + fait('Production', p.pays_production) + fait('Marquage CE', p.marquage_ce)
+    + `</dl></div>`;
 
   const site = f ? urlHttp(f.site_url) : null;
   const secondaires = renderCoeurInteret('produit', p.id) + (site
-    ? `<a class="fiche-lien" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site de ${esc(nomFournisseur || 'du fournisseur')}</a>`
+    ? `<a class="fiche-lien" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site du fabricant</a>`
     : '');
 
   const lignes = lignesCaracteristiques(p, cat);
   const texte = v => valeurRemplie(v) ? `<div class="fiche-texte">${esc(v)}</div>` : '';
 
   document.getElementById('ficheProduit').innerHTML = renderFiche({
+    fond: ocPhotoCategorie(p.categorie, 1600),
     retour: { chemin: '/produits', libelle: 'Retour aux produits' },
     pastilles,
     titre: p.nom || '',
     source: nomFournisseur,
     accroche: p.accroche,
     visuel: tuileVisuel,
-    infos: [
-      { libelle: 'Pays de production', valeur: p.pays_production },
-      { libelle: 'Marquage CE', valeur: p.marquage_ce }
-    ],
+    lateral,
+    infos: [],
     idBarre: 'produitAction',
     secondaires,
     sections: [
@@ -9678,17 +9689,18 @@ function renderProduitsDB(data) {
     <article class="produit-card" onclick="ouvrirProduit('${p.id}')">
       <div class="oc-carte-visuel oc-visuel-produit">${ocVisuelProduitHtml(p)}
         <span class="oc-etiquette">${esc(cat ? cat.libelle : p.categorie || '')}</span>
-        ${nomFournisseur ? `<span class="oc-carte-marque">${esc(nomFournisseur)}</span>` : ''}
-        <span class="oc-carte-coeur" onclick="event.stopPropagation()">${renderCoeurInteret('produit', p.id)}</span>
       </div>
       <div class="produit-body">
-        ${f && f.partenaire ? '<div><span class="badge badge-pro">Partenaire</span></div>' : ''}
+        ${urlHttp(p.visuel_url) && nomFournisseur ? `<div class="produit-brand-name">${esc(nomFournisseur)}</div>` : ''}
         <a class="produit-name produit-name-lien" href="${cheminProduit(p)}"
            onclick="event.preventDefault(); event.stopPropagation(); ouvrirProduit('${p.id}')">${esc(p.nom || '')}</a>
         <div class="produit-desc">${esc(p.presentation || '')}</div>
         ${renderCaracteristiques(p, cat)}
-        <button class="btn btn-outline btn-sm" style="margin:10px 0 18px; width:100%; justify-content:center"
-                onclick="event.stopPropagation(); requireAuth('accueil')">Demander une démo</button>
+        <div class="produit-pied">
+          <button class="btn btn-outline btn-sm"
+                  onclick="event.stopPropagation(); requireAuth('accueil')">Demander une démo</button>
+          ${renderCoeurInteret('produit', p.id)}
+        </div>
       </div>
     </article>`;
   }).join('');
@@ -9785,7 +9797,7 @@ function renderFiche(o) {
   const avecActions = o.idBarre || action || o.secondaires;
 
   return `
-  <section class="fiche-bandeau">
+  <section class="fiche-bandeau"${o.fond ? ` style="--fond:url('${esc(o.fond)}')"` : ''}>
     <div class="container">
       <a class="detail-retour" href="${esc(o.retour.chemin)}">&larr; ${esc(o.retour.libelle)}</a>
       <div class="fiche-tete">
@@ -9809,12 +9821,12 @@ function renderFiche(o) {
     </div>
   </section>
   ${sections.length ? `<section class="fiche-corps">
-    <div class="container"><div class="fiche-colonne">
+    <div class="container"><div class="fiche-grille${o.lateral ? ' avec-lateral' : ''}"><div class="fiche-colonne">
       ${sections.map(x => `<div class="fiche-section"${x.id ? ` id="${esc(x.id)}"` : ''}>
         ${x.titre ? `<h2>${esc(x.titre)}</h2>` : ''}
         ${x.contenu}
       </div>`).join('')}
-    </div></div>
+    </div>${o.lateral ? `<aside class="fiche-lateral">${o.lateral}</aside>` : ''}</div></div>
   </section>` : ''}
   ${sim.length ? `<section class="fiche-similaires">
     <div class="container">
@@ -10007,12 +10019,12 @@ function renderDetailFormation(f, sections, sessions) {
       : '';
 
   const enregistree = savedIds.includes(f.id);
-  const secondaires = renderCoeurInteret('formation', f.id)
-    + `<button type="button" class="fiche-lien" id="detailBtnSave" onclick="enregistrerDepuisFiche(${f.id})">${enregistree ? '✓ Enregistrée dans mon espace' : 'Enregistrer'}</button>`;
+  const secondaires = renderCoeurInteret('formation', f.id);
 
   const texte = v => valeurRemplie(v) ? `<div class="fiche-texte">${esc(v)}</div>` : '';
 
   document.getElementById('ficheFormation').innerHTML = renderFiche({
+    fond: ocPhotoFormation(f, 1600, nomOrganisme(f)),
     retour: { chemin: '/formations', libelle: 'Retour aux formations' },
     pastilles,
     titre: f.titre,
@@ -10492,6 +10504,8 @@ async function basculerInteret(btn) {
   // jusqu'à la relecture, qui remplace tous les totaux d'un coup.
   totauxInterets.delete(cle);
   majCoeursInterets(cle);
+  // Pour une formation, « Ça m'intéresse » l'ajoute aussi à mon espace.
+  if (type === 'formation') { if (actif) await removeFormation(Number(id)); else await saveFormation(Number(id)); }
   await chargerTotauxInterets();
   majCoeursInterets();
 }
@@ -12570,7 +12584,7 @@ function lpCarteProduit(p) {
         ${cat || p.categorie ? `<span class="oc-etiquette">${esc(cat ? cat.libelle : p.categorie)}</span>` : ''}</span>
       <span class="lp-carte-corps">
         <span class="lp-carte-titre">${esc(p.nom || '')}</span>
-        ${fournisseur ? `<span class="lp-carte-ligne">${esc(fournisseur)}</span>` : ''}
+        ${fournisseur && urlHttp(p.visuel_url) ? `<span class="lp-carte-ligne">${esc(fournisseur)}</span>` : ''}
         ${p.accroche ? `<span class="lp-carte-accroche">${esc(p.accroche)}</span>` : ''}
       </span>
     </a>`;
@@ -12641,7 +12655,51 @@ function allerRechercheLanding() {
 // Habillage de la landing : visuels des rubriques et bandeau qui défile.
 // Tout vient des catalogues déjà chargés ; sans données, le bandeau reste vide
 // et se masque.
+// Mini-carte de l'accueil : les départements et leur nombre d'orthodontistes,
+// lus par la même fonction que la page Carte. Non déplaçable : un clic ouvre la page.
+let ocCarteHero = null;
+function ocCarteAccueil() {
+  const cadre = document.getElementById('ocHeroCarte');
+  if (!cadre || ocCarteHero) return;
+  const total = document.getElementById('ocCarteTotal');
+  Promise.resolve(sb.rpc('annuaire_total')).then(r => { if (!r.error && r.data !== null && total) total.textContent = Number(r.data).toLocaleString('fr-FR'); }).catch(() => {});
+  chargerLeaflet().then(async () => {
+    ocCarteHero = L.map(cadre, { center: [46.6, 2.4], zoom: 5, zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
+      boxZoom: false, keyboard: false, touchZoom: false, attributionControl: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(ocCarteHero);
+    ocCarteHero.fitBounds(BORNES_FRANCE, { padding: [10, 10] });
+    cadre.addEventListener('click', () => lienInterne({ preventDefault() {}, metaKey: false, ctrlKey: false, shiftKey: false, button: 0 }, () => showPage('carte')));
+    const r = await sb.rpc('annuaire_stats_departements');
+    if (r.error || !Array.isArray(r.data)) return;
+    const lignes = r.data.map(d => ({ code: String(d.departement == null ? '' : d.departement).padStart(2, '0'), n: Number(d.praticiens) }))
+      .filter(d => d.n > 0 && Object.prototype.hasOwnProperty.call(CENTROIDES_DEPARTEMENTS, d.code)).sort((a, b) => b.n - a.n);
+    const max = lignes.length ? lignes[0].n : 1;
+    lignes.forEach(d => {
+      const [lat, lng] = CENTROIDES_DEPARTEMENTS[d.code];
+      L.circleMarker([lat, lng], { radius: 4 + 16 * Math.sqrt(d.n / max), color: '#0F2B4D', weight: 1.2, fillColor: '#00B8C8', fillOpacity: 0.6, interactive: false }).addTo(ocCarteHero);
+    });
+  }).catch(() => { cadre.hidden = true; });
+}
+
+function ocBientot() {
+  const el = document.getElementById('ocBientot');
+  if (!el) return;
+  Promise.all([lpFormations().catch(() => []), lpCongres().catch(() => [])]).then(([f, c]) => {
+    const lignes = [];
+    const fs = f.filter(x => x.s).sort((a, b) => String(a.s.date_debut).localeCompare(String(b.s.date_debut)))[0];
+    if (fs) lignes.push(`<a class="lp-u-formations" href="${esc(cheminFormation(fs.f))}" onclick="return lienInterne(event, () => ouvrirFormation(${Number(fs.f.id)}))"><b>${esc(formatDate(fs.s.date_debut))}</b><span>${esc(fs.f.titre)}</span></a>`);
+    if (c[0]) lignes.push(`<a class="lp-u-congres" href="/congres" onclick="return lienInterne(event, () => showPage('congres'))"><b>${esc(c[0].sigle || 'Congrès')}</b><span>${esc(c[0].nom)}</span></a>`);
+    const o = jobsDB.filter(annonceActive)[0];
+    if (o) lignes.push(`<a class="lp-u-emploi" href="${esc(cheminAnnonce(o))}" onclick="return lienInterne(event, () => ouvrirAnnonce(${esc(JSON.stringify(o.id))}))"><b>Emploi</b><span>${esc(o.titre)}${o.ville ? ' · ' + esc(o.ville) : ''}</span></a>`);
+    if (!lignes.length) return;
+    el.innerHTML = '<h3>Prochainement</h3>' + lignes.join('');
+    el.hidden = false;
+  });
+}
+
 function ocRemplirLanding() {
+  ocCarteAccueil();
+  ocBientot();
   const section = document.querySelector('.oc-defile-section');
   const piste = document.getElementById('ocDefilePiste');
   if (!section || !piste) return;
@@ -12667,7 +12725,20 @@ function ocBrancherDefile() {
   const d = document.getElementById('ocDefile');
   if (!d || d.dataset.pret) return;
   d.dataset.pret = '1';
-  const pas = (sens) => d.scrollBy({ left: sens * Math.max(280, d.clientWidth * 0.85), behavior: LP_MOUVEMENT_REDUIT.matches ? 'auto' : 'smooth' });
+  const ajuster = () => {
+    const piste = document.getElementById('ocDefilePiste');
+    const c = piste && piste.firstElementChild;
+    if (!c) return;
+    const pas = c.getBoundingClientRect().width + 18;
+    const dispo = d.parentElement.clientWidth;
+    const n = Math.max(1, Math.floor((dispo + 18) / pas));
+    d.style.maxWidth = (n * pas - 18) + 'px';
+    d.dataset.n = String(n);
+  };
+  ajuster();
+  window.addEventListener('resize', ajuster);
+  const pasCarte = () => (d.firstElementChild.firstElementChild.getBoundingClientRect().width + 18);
+  const pas = (sens) => d.scrollBy({ left: sens * pasCarte() * (Number(d.dataset.n) || 1), behavior: LP_MOUVEMENT_REDUIT.matches ? 'auto' : 'smooth' });
   document.getElementById('ocPrec').onclick = () => pas(-1);
   document.getElementById('ocSuiv').onclick = () => pas(1);
   d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') pas(1); if (e.key === 'ArrowLeft') pas(-1); });
@@ -13998,6 +14069,7 @@ function renderDetailCongres(c) {
   const site = urlHttpCongres(c.url_officiel);
 
   document.getElementById('ficheCongres').innerHTML = renderFiche({
+    fond: ocPhoto('scene', 1600),
     retour: { chemin: '/congres', libelle: 'Retour aux congrès' },
     tuile,
     pastilles: [
