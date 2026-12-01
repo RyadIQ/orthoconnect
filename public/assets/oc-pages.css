@@ -28,7 +28,7 @@
   --oc-ambre-pale: #FBF1DC;
   --oc-blanc: #FFFFFF;
 
-  --oc-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --oc-serif: 'Inter', system-ui, sans-serif;
   --oc-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --oc-rayon: 10px;
@@ -89,9 +89,9 @@ a:hover { color: var(--oc-marine); }
   color: var(--oc-turquoise); background: var(--oc-turquoise-pale);
   padding: 4px 10px; border-radius: 99px; margin-bottom: 16px;
 }
-h1, h2, h3 { font-family: var(--oc-serif); color: var(--oc-marine); line-height: 1.2; font-weight: 600; }
+h1, h2, h3 { font-family: var(--oc-serif); color: var(--oc-marine); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
 h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 18px; letter-spacing: -.015em; }
-.oc-chapo { font-family: var(--oc-serif); font-size: 21px; line-height: 1.55; color: #2b3a50; margin: 0 0 20px; }
+.oc-chapo { font-family: var(--oc-sans); font-size: 21px; line-height: 1.55; color: #2b3a50; margin: 0 0 20px; }
 .oc-meta { font-size: 14px; color: var(--oc-gris); margin: 0; }
 .oc-meta time { color: var(--oc-encre); font-weight: 600; }
 

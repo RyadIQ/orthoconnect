@@ -3741,14 +3741,14 @@
         <a href="/formations" onclick="showPage('formations')">Formations DPC</a>
         <a href="/produits" onclick="showPage('produits')">Comparatifs produits</a>
         <a href="/emploi" onclick="showPage('emploi')">Offres d'emploi</a>
-        <a href="/guides">Guides pour praticiens</a>
+        <a href="/guides">Articles et conseils</a>
       </div>
       <div class="footer-col">
         <h4>OrthoConnect</h4>
         <a href="mailto:contact@orthoconnect.fr">Contact</a>
       </div>
     </div>
-    <div class="lp-rubriques" role="navigation" aria-label="Rubriques"><a href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Formations</a><a href="/congres" onclick="return lienInterne(event, () => showPage('congres'))">Congrès</a><a href="/produits" onclick="return lienInterne(event, () => showPage('produits'))">Produits</a><a href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Carte</a><a href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">Emploi</a><a href="/guides">Guides</a></div>
+    <div class="lp-rubriques" role="navigation" aria-label="Rubriques"><a href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Formations</a><a href="/congres" onclick="return lienInterne(event, () => showPage('congres'))">Congrès</a><a href="/produits" onclick="return lienInterne(event, () => showPage('produits'))">Produits</a><a href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Carte</a><a href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">Emploi</a><a href="/guides">Articles</a></div>
     <div class="footer-bottom">
       <span>© 2026 OrthoConnect · orthoconnect.fr</span>
       <span>Indépendant de tout syndicat et de toute société savante</span>
@@ -16144,6 +16144,8 @@ document.addEventListener('click', (e) => {
 
   if (href === '#') { e.preventDefault(); return; }
   if (!href.startsWith('/')) return;
+  // Les articles sont de vraies pages, servies par le serveur : on laisse le navigateur y aller.
+  if (href === '/guides' || href.startsWith('/guides/')) return;
 
   e.preventDefault();
   if (!a.hasAttribute('onclick')) naviguer(href);

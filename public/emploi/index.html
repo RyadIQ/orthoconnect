@@ -3081,7 +3081,7 @@
 <noscript><style>#seo-snapshot{display:block;max-width:760px;margin:0 auto;padding:24px;font:16px/1.6 system-ui,sans-serif}.page{display:none!important}</style></noscript>
 </head>
 <body>
-<div id="seo-snapshot"><nav aria-label="Navigation principale"><a href="/">Accueil</a> · <a href="/formations">Formations</a> · <a href="/produits">Matériel</a> · <a href="/congres">Congrès</a> · <a href="/emploi">Emploi</a> · <a href="/carte">Carte</a> · <a href="/guides">Guides</a></nav><main><h1>Offres d'emploi en orthodontie</h1><p>Collaboration, remplacement, association, cession : annonces déposées par les praticiens, sans intermédiaire.</p>
+<div id="seo-snapshot"><nav aria-label="Navigation principale"><a href="/">Accueil</a> · <a href="/formations">Formations</a> · <a href="/produits">Matériel</a> · <a href="/congres">Congrès</a> · <a href="/emploi">Emploi</a> · <a href="/carte">Carte</a> · <a href="/guides">Articles</a></nav><main><h1>Offres d'emploi en orthodontie</h1><p>Collaboration, remplacement, association, cession : annonces déposées par les praticiens, sans intermédiaire.</p>
 <ul><li><a href="/emploi/collab-2j-semaine-toulouse-hyper-centre">Collab 2j/semaine - Toulouse Hyper Centre</a> · Collaboration salariée · Toulouse</li></ul></main><footer><p><a href="/mentions-legales">Mentions légales</a> · <a href="/cgu">Conditions d'utilisation</a> · <a href="/confidentialite">Confidentialité</a> · <a href="mailto:contact@orthoconnect.fr">contact@orthoconnect.fr</a></p></footer></div>
 
 
@@ -3746,14 +3746,14 @@
         <a href="/formations" onclick="showPage('formations')">Formations DPC</a>
         <a href="/produits" onclick="showPage('produits')">Comparatifs produits</a>
         <a href="/emploi" onclick="showPage('emploi')">Offres d'emploi</a>
-        <a href="/guides">Guides pour praticiens</a>
+        <a href="/guides">Articles et conseils</a>
       </div>
       <div class="footer-col">
         <h4>OrthoConnect</h4>
         <a href="mailto:contact@orthoconnect.fr">Contact</a>
       </div>
     </div>
-    <div class="lp-rubriques" role="navigation" aria-label="Rubriques"><a href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Formations</a><a href="/congres" onclick="return lienInterne(event, () => showPage('congres'))">Congrès</a><a href="/produits" onclick="return lienInterne(event, () => showPage('produits'))">Produits</a><a href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Carte</a><a href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">Emploi</a><a href="/guides">Guides</a></div>
+    <div class="lp-rubriques" role="navigation" aria-label="Rubriques"><a href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Formations</a><a href="/congres" onclick="return lienInterne(event, () => showPage('congres'))">Congrès</a><a href="/produits" onclick="return lienInterne(event, () => showPage('produits'))">Produits</a><a href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Carte</a><a href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">Emploi</a><a href="/guides">Articles</a></div>
     <div class="footer-bottom">
       <span>© 2026 OrthoConnect · orthoconnect.fr</span>
       <span>Indépendant de tout syndicat et de toute société savante</span>
@@ -16149,6 +16149,8 @@ document.addEventListener('click', (e) => {
 
   if (href === '#') { e.preventDefault(); return; }
   if (!href.startsWith('/')) return;
+  // Les articles sont de vraies pages, servies par le serveur : on laisse le navigateur y aller.
+  if (href === '/guides' || href.startsWith('/guides/')) return;
 
   e.preventDefault();
   if (!a.hasAttribute('onclick')) naviguer(href);
