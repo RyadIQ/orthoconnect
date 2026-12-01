@@ -235,3 +235,19 @@ body { background: var(--oc-ivoire); color: var(--oc-texte); }
 .produit-card .produit-specs > :nth-child(n+4) { display: none; }
 @media (max-width: 1000px) { .produits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .produits-grid { grid-template-columns: 1fr; } .formations-grid { grid-template-columns: 1fr; } }
+
+/* Fiches : zone d'actions sur fond clair */
+.fiche-barre-note { color: var(--oc-doux); }
+.fiche-lien { color: var(--oc-marine); text-decoration-color: rgba(15,43,77,.35); }
+.fiche-lien:hover { text-decoration-color: var(--oc-turq); }
+.fiche-bandeau .interet-btn { background: #fff; border-color: var(--oc-filet); color: var(--oc-marine); }
+.fiche-bandeau .interet-btn.actif { border-color: var(--oc-turq); color: var(--oc-turq); }
+.fiche-bandeau .interet-total { color: var(--oc-doux); }
+.fiche-bandeau .interet-erreur { color: #B03A2E; }
+.detail-tarif-bande { background: var(--oc-ambre-clair); border-color: rgba(143,94,16,.35); color: var(--oc-texte); }
+.detail-tarif-bande strong { color: var(--oc-ambre); }
+.detail-tarif-texte::before { background: var(--oc-ambre); }
+.detail-tarif-lien { color: var(--oc-turq); }
+.detail-tarif-lien:hover { color: var(--oc-marine); }
+.fiche-texte, .fiche-section .detail-liste li { color: var(--oc-texte); }
+.fiche-section { border-bottom-color: var(--oc-filet); }
