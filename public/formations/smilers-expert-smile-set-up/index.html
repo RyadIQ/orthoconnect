@@ -3447,6 +3447,10 @@
           <a class="btn btn-outline-white" href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Voir les formations</a>
         </div>
       </div>
+      <div class="oc-hero-visuel" id="lpApercu">
+        <div class="oc-hero-cadre"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&q=75&auto=format&fit=crop" alt="Aligneur transparent" onerror="this.remove()"></div>
+        <div class="oc-bientot" id="ocBientot" hidden></div>
+      </div>
     </div>
   </section>
 
@@ -3494,7 +3498,7 @@
     </div>
   </section>
 
-  <section class="lp-section lp-fond-turquoise cab" id="cabinet" hidden aria-labelledby="cabTitre">
+  <section class="lp-section lp-fond-turquoise cab" id="cabinet" aria-labelledby="cabTitre">
     <div class="container">
       <h2 class="lp-titre" id="cabTitre">Visitez le cabinet</h2>
       <p class="lp-intro">Cliquez sur un objet du cabinet : la plateforme s'ouvre là où vous en avez besoin.</p>
@@ -12648,7 +12652,24 @@ function allerRechercheLanding() {
 // Habillage de la landing : visuels des rubriques et bandeau qui défile.
 // Tout vient des catalogues déjà chargés ; sans données, le bandeau reste vide
 // et se masque.
+function ocBientot() {
+  const el = document.getElementById('ocBientot');
+  if (!el) return;
+  Promise.all([lpFormations().catch(() => []), lpCongres().catch(() => [])]).then(([f, c]) => {
+    const lignes = [];
+    const fs = f.filter(x => x.s).sort((a, b) => String(a.s.date_debut).localeCompare(String(b.s.date_debut)))[0];
+    if (fs) lignes.push(`<a class="lp-u-formations" href="${esc(cheminFormation(fs.f))}" onclick="return lienInterne(event, () => ouvrirFormation(${Number(fs.f.id)}))"><b>${esc(formatDate(fs.s.date_debut))}</b><span>${esc(fs.f.titre)}</span></a>`);
+    if (c[0]) lignes.push(`<a class="lp-u-congres" href="/congres" onclick="return lienInterne(event, () => showPage('congres'))"><b>${esc(c[0].sigle || 'Congrès')}</b><span>${esc(c[0].nom)} · ${esc(formatPeriodeCongres(c[0].date_debut, c[0].date_fin))}</span></a>`);
+    const o = jobsDB.filter(annonceActive)[0];
+    if (o) lignes.push(`<a class="lp-u-emploi" href="${esc(cheminAnnonce(o))}" onclick="return lienInterne(event, () => ouvrirAnnonce(${esc(JSON.stringify(o.id))}))"><b>Emploi</b><span>${esc(o.titre)}${o.ville ? ' · ' + esc(o.ville) : ''}</span></a>`);
+    if (!lignes.length) return;
+    el.innerHTML = '<h3>Prochainement</h3>' + lignes.join('');
+    el.hidden = false;
+  });
+}
+
 function ocRemplirLanding() {
+  ocBientot();
   const section = document.querySelector('.oc-defile-section');
   const piste = document.getElementById('ocDefilePiste');
   if (!section || !piste) return;
@@ -12674,7 +12695,20 @@ function ocBrancherDefile() {
   const d = document.getElementById('ocDefile');
   if (!d || d.dataset.pret) return;
   d.dataset.pret = '1';
-  const pas = (sens) => d.scrollBy({ left: sens * Math.max(280, d.clientWidth * 0.85), behavior: LP_MOUVEMENT_REDUIT.matches ? 'auto' : 'smooth' });
+  const ajuster = () => {
+    const piste = document.getElementById('ocDefilePiste');
+    const c = piste && piste.firstElementChild;
+    if (!c) return;
+    const pas = c.getBoundingClientRect().width + 18;
+    const dispo = d.parentElement.clientWidth;
+    const n = Math.max(1, Math.floor((dispo + 18) / pas));
+    d.style.maxWidth = (n * pas - 18) + 'px';
+    d.dataset.n = String(n);
+  };
+  ajuster();
+  window.addEventListener('resize', ajuster);
+  const pasCarte = () => (d.firstElementChild.firstElementChild.getBoundingClientRect().width + 18);
+  const pas = (sens) => d.scrollBy({ left: sens * pasCarte() * (Number(d.dataset.n) || 1), behavior: LP_MOUVEMENT_REDUIT.matches ? 'auto' : 'smooth' });
   document.getElementById('ocPrec').onclick = () => pas(-1);
   document.getElementById('ocSuiv').onclick = () => pas(1);
   d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') pas(1); if (e.key === 'ArrowLeft') pas(-1); });
