@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0F2B4D">
-<title>Primescan 2 Dentsply Sirona | OrthoConnect</title>
+<title>Primescan 2 (Dentsply Sirona) | OrthoConnect</title>
 <meta name="description" id="metaDescription" content="Primescan 2 (Dentsply Sirona) : Acquisition intégrée à la plateforme DS Core, sans poste de travail dédié. Fiche détaillée et demande de tarif.">
 <link rel="canonical" id="lienCanonique" href="https://orthoconnect.fr/produits/primescan-2">
 
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="OrthoConnect">
 <meta property="og:type" id="ogType" content="website">
 <meta property="og:url" id="ogUrl" content="https://orthoconnect.fr/produits/primescan-2">
-<meta property="og:title" id="ogTitre" content="Primescan 2 Dentsply Sirona | OrthoConnect">
+<meta property="og:title" id="ogTitre" content="Primescan 2 (Dentsply Sirona) | OrthoConnect">
 <meta property="og:description" id="ogDescription" content="Primescan 2 (Dentsply Sirona) : Acquisition intégrée à la plateforme DS Core, sans poste de travail dédié. Fiche détaillée et demande de tarif.">
 <meta property="og:image" content="https://orthoconnect.fr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -9394,10 +9394,8 @@ function ouvrirProduit(id) {
 
   produitOuvert = p;
   showPage('produit', cheminProduit(p));
-  majMeta(p.nom + ' | OrthoConnect',
-    resumeMeta(p.accroche || p.presentation,
-      "Fiche technique d'un matériel d'orthodontie référencé sur OrthoConnect."),
-    cheminProduit(p), 'article');
+  const mp = metaProduit(p);
+  majMeta(mp.titre, mp.description, cheminProduit(p), 'article');
   renderDetailProduit(p);
 }
 
@@ -9621,6 +9619,10 @@ function majDonneesStructurees(produit) {
   const existant = document.getElementById('donneesStructurees');
   if (existant) existant.remove();
   if (!produit) return;
+  // La page préparée par le serveur porte déjà ce bloc : on le retire pour ne pas le doubler.
+  document.querySelectorAll('script[type="application/ld+json"]:not(#donneesStructurees)').forEach(el => {
+    try { if (JSON.parse(el.textContent)['@type'] === 'WebPage') el.remove(); } catch (e) {}
+  });
 
   const el = document.createElement('script');
   el.type = 'application/ld+json';
@@ -9935,7 +9937,7 @@ async function ouvrirFormation(id) {
   annulerGardeTarif();
   formationOuverte = f;
   showPage('formation', cheminFormation(f));
-  majMeta(f.titre + ' | OrthoConnect',
+  majMeta(titreOnglet(TITRES_FORMATION[f.slug] || f.titre),
     resumeMeta(f.description, 'Formation en orthodontie référencée sur OrthoConnect.'),
     cheminFormation(f), 'article');
   renderDetailFormation(f, null, null);
@@ -14032,7 +14034,7 @@ function ouvrirCongres(id) {
   if (!c || !chemin) return;
 
   showPage('congres-fiche', chemin);
-  majMeta(c.nom + ' | OrthoConnect',
+  majMeta(titreOnglet(c.nom),
     resumeMeta(c.description, "Congrès d'orthodontie : dates, lieu et site officiel."),
     chemin, 'article');
   renderDetailCongres(c);
@@ -15904,6 +15906,38 @@ function majContenu(id, valeur) {
 
 // Le quatrieme argument distingue une fiche d'une vue de catalogue. Les
 // vues n'en passent pas : website est la valeur qui leur convient.
+// Titre d'onglet de 60 signes au plus : avec la marque si elle tient, sinon le titre seul.
+// Même règle que scripts/build-seo.mjs, pour que le robot et le visiteur lisent le même.
+function titreOnglet(base, suffixe) {
+  suffixe = suffixe || ' | OrthoConnect';
+  const t = String(base || '').replace(/\s+/g, ' ').trim();
+  if (t.length + suffixe.length <= 60) return t + suffixe;
+  const c = t.slice(0, 59);
+  return c.slice(0, c.lastIndexOf(' ') > 40 ? c.lastIndexOf(' ') : c.length).replace(/[,;:\s]+$/, '') + '…';
+}
+const TITRES_FORMATION = { 'smilers-expert-smile-set-up': 'Formation Smilers Expert et Smile Set Up' };
+
+function metaProduit(p) {
+  const cat = categorieProduit(p.categorie);
+  const marque = p.fournisseurs && p.fournisseurs.nom && !String(p.nom).toLowerCase().includes(p.fournisseurs.nom.toLowerCase()) ? p.fournisseurs.nom : '';
+  const genre = cat && (cat.libelle_pluriel || cat.libelle) ? String(cat.libelle_pluriel || cat.libelle).toLowerCase() : '';
+  const essais = [
+    p.nom + (marque ? ' (' + marque + ')' : '') + (genre ? ' : ' + genre : ''),
+    p.nom + (marque ? ' (' + marque + ')' : ''),
+    p.nom
+  ];
+  const base = essais.find(t => t.length + 15 <= 60) || p.nom;
+  const cta = 'Fiche détaillée et demande de tarif.';
+  let debut = (p.nom + (marque ? ' (' + marque + ')' : '') + ' : ' + (p.accroche || p.presentation || '')).replace(/\s+/g, ' ').trim();
+  const max = 155 - cta.length - 1;
+  if (debut.length > max) {
+    const c = debut.slice(0, max - 1);
+    debut = c.slice(0, c.lastIndexOf(' ') > 40 ? c.lastIndexOf(' ') : c.length);
+  }
+  debut = debut.replace(/[,;:.\s…]+$/, '');
+  return { titre: base + ' | OrthoConnect', description: debut + '. ' + cta };
+}
+
 function majMeta(titre, description, chemin, type) {
   if (titre) document.title = titre;
 
