@@ -1,0 +1,195 @@
+/* ═══════════════════════════════════════════════════════════════════
+   OrthoConnect : charte graphique des pages éditoriales (guides)
+   ───────────────────────────────────────────────────────────────────
+   Principe : un cabinet d'orthodontie, pas une startup. Fond ivoire
+   chaud plutôt que gris froid, bleu marine conservé du logo,
+   turquoise réservé aux actions, ambre réservé aux dates et repères.
+   Titres en serif éditorial, texte et interface en Inter.
+
+   Jetons (à reprendre tels quels dans l'application) :
+     --oc-encre      texte principal        contraste 14:1 sur ivoire
+     --oc-marine     titres, en-tête, pied
+     --oc-turquoise  lien, bouton primaire  contraste 5.3:1 sur ivoire
+     --oc-ambre      repère de date (5.5:1 sur blanc)
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --oc-encre: #14233a;
+  --oc-marine: #0F2B4D;
+  --oc-marine-2: #1A3F70;
+  --oc-turquoise: #00727E;
+  --oc-turquoise-vif: #00B8C8;
+  --oc-turquoise-pale: #E3F4F5;
+  --oc-ivoire: #FAF8F4;
+  --oc-sable: #EFE9DF;
+  --oc-trait: #DDD5C7;
+  --oc-gris: #5B6675;
+  --oc-ambre: #8F5E10;
+  --oc-ambre-pale: #FBF1DC;
+  --oc-blanc: #FFFFFF;
+
+  --oc-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --oc-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --oc-rayon: 10px;
+  --oc-ombre: 0 1px 2px rgba(15,43,77,.06), 0 6px 20px rgba(15,43,77,.06);
+  --oc-largeur: 720px;
+  --oc-large: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--oc-ivoire);
+  color: var(--oc-encre);
+  font-family: var(--oc-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--oc-turquoise); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--oc-marine); }
+:focus-visible { outline: 3px solid var(--oc-turquoise-vif); outline-offset: 2px; border-radius: 3px; }
+
+/* ── En-tête ─────────────────────────────────────────────────────── */
+.oc-haut { background: var(--oc-marine); color: #fff; }
+.oc-haut__in {
+  max-width: var(--oc-large); margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.oc-marque {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #fff; text-decoration: none;
+  font-family: var(--oc-sans); font-weight: 800; letter-spacing: -.01em; font-size: 20px;
+}
+.oc-marque img { width: 32px; height: 32px; border-radius: 8px; }
+.oc-marque span b { color: var(--oc-turquoise-vif); font-weight: 800; }
+.oc-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.oc-nav a {
+  color: #dbe6f3; text-decoration: none; font-size: 15px; font-weight: 500;
+  padding: 8px 12px; border-radius: 8px;
+}
+.oc-nav a:hover, .oc-nav a[aria-current="page"] { background: rgba(255,255,255,.1); color: #fff; }
+.oc-nav .oc-nav__cta { background: var(--oc-turquoise-vif); color: var(--oc-marine); font-weight: 700; }
+.oc-nav .oc-nav__cta:hover { background: #fff; color: var(--oc-marine); }
+
+/* ── Gabarit d'article ───────────────────────────────────────────── */
+.oc-entete {
+  background: linear-gradient(180deg, var(--oc-sable) 0%, var(--oc-ivoire) 100%);
+  border-bottom: 1px solid var(--oc-trait);
+}
+.oc-entete__in { max-width: var(--oc-largeur); margin: 0 auto; padding: 56px 24px 40px; }
+.oc-fil { font-size: 14px; color: var(--oc-gris); margin: 0 0 20px; }
+.oc-fil a { color: var(--oc-gris); }
+.oc-fil a:hover { color: var(--oc-marine); }
+.oc-etiquette {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--oc-turquoise); background: var(--oc-turquoise-pale);
+  padding: 4px 10px; border-radius: 99px; margin-bottom: 16px;
+}
+h1, h2, h3 { font-family: var(--oc-serif); color: var(--oc-marine); line-height: 1.2; font-weight: 600; }
+h1 { font-size: clamp(32px, 5vw, 46px); margin: 0 0 18px; letter-spacing: -.015em; }
+.oc-chapo { font-family: var(--oc-serif); font-size: 21px; line-height: 1.55; color: #2b3a50; margin: 0 0 20px; }
+.oc-meta { font-size: 14px; color: var(--oc-gris); margin: 0; }
+.oc-meta time { color: var(--oc-encre); font-weight: 600; }
+
+.oc-texte { max-width: var(--oc-largeur); margin: 0 auto; padding: 40px 24px 24px; }
+.oc-texte h2 { font-size: 28px; margin: 48px 0 14px; letter-spacing: -.01em; }
+.oc-texte h3 { font-size: 21px; margin: 32px 0 8px; }
+.oc-texte p { margin: 0 0 18px; }
+.oc-texte ul, .oc-texte ol { margin: 0 0 20px; padding-left: 22px; }
+.oc-texte li { margin-bottom: 8px; }
+.oc-texte strong { color: var(--oc-marine); }
+
+/* Encart : repère à retenir */
+.oc-repere {
+  background: var(--oc-turquoise-pale); border-left: 4px solid var(--oc-turquoise);
+  border-radius: 0 var(--oc-rayon) var(--oc-rayon) 0; padding: 18px 22px; margin: 28px 0;
+}
+.oc-repere p:last-child { margin-bottom: 0; }
+.oc-repere strong:first-child { display: block; font-family: var(--oc-serif); font-size: 18px; margin-bottom: 4px; }
+
+/* Encart : à vérifier / réserve */
+.oc-reserve {
+  background: var(--oc-ambre-pale); border-left: 4px solid var(--oc-ambre);
+  border-radius: 0 var(--oc-rayon) var(--oc-rayon) 0; padding: 16px 22px; margin: 28px 0; font-size: 16px;
+}
+.oc-reserve p:last-child { margin-bottom: 0; }
+
+/* Tableaux comparatifs : défilement horizontal sur mobile */
+.oc-tableau { overflow-x: auto; margin: 26px -24px; padding: 0 24px; }
+.oc-tableau table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; line-height: 1.5; background: #fff; border-radius: var(--oc-rayon); overflow: hidden; box-shadow: var(--oc-ombre); }
+.oc-tableau caption { text-align: left; font-size: 14px; color: var(--oc-gris); padding: 0 0 10px; caption-side: top; }
+.oc-tableau th, .oc-tableau td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--oc-sable); }
+.oc-tableau thead th { background: var(--oc-marine); color: #fff; font-weight: 600; font-size: 14px; position: sticky; top: 0; }
+.oc-tableau tbody th { background: var(--oc-ivoire); color: var(--oc-marine); font-weight: 600; width: 22%; }
+.oc-tableau tbody tr:last-child th, .oc-tableau tbody tr:last-child td { border-bottom: 0; }
+.oc-tableau a { font-weight: 600; }
+
+/* Liste de dates */
+.oc-agenda { list-style: none; padding: 0 !important; margin: 24px 0 !important; display: grid; gap: 12px; }
+.oc-agenda li {
+  display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: start;
+  background: #fff; border: 1px solid var(--oc-trait); border-radius: var(--oc-rayon); padding: 16px 18px; margin: 0;
+}
+.oc-agenda .oc-date { font-family: var(--oc-serif); font-weight: 600; color: var(--oc-marine); font-size: 18px; line-height: 1.25; }
+.oc-agenda .oc-date small { display: block; font-family: var(--oc-sans); font-size: 13px; font-weight: 600; color: var(--oc-ambre); margin-top: 4px; }
+.oc-agenda h3 { margin: 0 0 4px; font-size: 19px; }
+.oc-agenda p { margin: 0; font-size: 15.5px; color: #3a4859; }
+@media (max-width: 560px) { .oc-agenda li { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Sources */
+.oc-sources { border-top: 1px solid var(--oc-trait); margin-top: 44px; padding-top: 20px; font-size: 14.5px; color: var(--oc-gris); }
+.oc-sources h2 { font-family: var(--oc-sans); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; color: var(--oc-gris); font-weight: 700; }
+.oc-sources ul { padding-left: 18px; margin: 0; }
+.oc-sources li { margin-bottom: 6px; }
+
+/* Bandeau d'inscription */
+.oc-bandeau { background: var(--oc-marine); color: #fff; margin-top: 56px; }
+.oc-bandeau__in { max-width: var(--oc-largeur); margin: 0 auto; padding: 44px 24px; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.oc-bandeau h2 { color: #fff; margin: 0 0 6px; font-size: 26px; }
+.oc-bandeau p { margin: 0; color: #c9d7e8; max-width: 440px; font-size: 16px; }
+.oc-bouton {
+  display: inline-block; background: var(--oc-turquoise-vif); color: var(--oc-marine);
+  font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 10px; font-size: 16px;
+}
+.oc-bouton:hover { background: #fff; color: var(--oc-marine); }
+
+/* Pour aller plus loin */
+.oc-suite { max-width: var(--oc-large); margin: 0 auto; padding: 48px 24px 8px; }
+.oc-suite h2 { font-size: 24px; margin: 0 0 18px; }
+.oc-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.oc-carte {
+  display: block; background: #fff; border: 1px solid var(--oc-trait); border-radius: var(--oc-rayon);
+  padding: 20px; text-decoration: none; color: var(--oc-encre); transition: box-shadow .2s, transform .2s;
+}
+.oc-carte:hover { box-shadow: var(--oc-ombre); transform: translateY(-2px); color: var(--oc-encre); }
+.oc-carte .oc-etiquette { margin-bottom: 10px; }
+.oc-carte h3 { margin: 0 0 8px; font-size: 20px; }
+.oc-carte p { margin: 0; font-size: 15px; color: var(--oc-gris); line-height: 1.55; }
+
+/* Page d'index des guides */
+.oc-index { max-width: var(--oc-large); margin: 0 auto; padding: 0 24px 24px; }
+
+/* ── Pied de page ────────────────────────────────────────────────── */
+.oc-pied { background: var(--oc-marine); color: #b9c8db; margin-top: 64px; font-size: 14.5px; }
+.oc-pied__in { max-width: var(--oc-large); margin: 0 auto; padding: 36px 24px; display: flex; gap: 32px; flex-wrap: wrap; justify-content: space-between; }
+.oc-pied a { color: #dbe6f3; text-decoration: none; }
+.oc-pied a:hover { color: #fff; text-decoration: underline; }
+.oc-pied ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.oc-pied h2 { font-family: var(--oc-sans); color: #fff; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; font-weight: 700; }
+.oc-pied p { margin: 0; max-width: 320px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .oc-entete__in { padding: 36px 20px 28px; }
+  .oc-texte { padding: 28px 20px 16px; }
+  .oc-tableau { margin: 24px -20px; padding: 0 20px; }
+  .oc-chapo { font-size: 19px; }
+}
+@media print {
+  .oc-haut, .oc-bandeau, .oc-pied, .oc-suite { display: none; }
+  body { background: #fff; font-size: 12pt; }
+}

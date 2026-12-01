@@ -1,0 +1,836 @@
+{
+ "produits": [
+  {
+   "nom": "Angel Aligner",
+   "slug": "angel-aligner",
+   "accroche": "Visualisation radiculaire et céphalométrie automatisée dans le logiciel de planification.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs du fabricant chinois Angelalign Technology, fondé en 2003 et arrivé sur le marché européen en 2023. Le logiciel iOrtho permet de visualiser les racines et l'os cortical pendant la planification, ainsi que l'occlusion tout au long du traitement, et propose une analyse céphalométrique automatisée. La gamme comprend des déclinaisons pour le traitement interceptif et des protocoles dédiés à l'avancée mandibulaire.",
+   "fournisseur_id": "c0fd9b92-0e65-4ac2-a26c-55eb793e5e77",
+   "pays_production": "Chine",
+   "caracteristiques": {
+    "logiciel": "iOrtho. Visualisation des racines et de l'os cortical, suivi de l'occlusion, céphalométrie automatisée.",
+    "soumission": "Empreinte numérique",
+    "attachements": "Taquets et auxiliaires propriétaires, dont le dispositif angelButton"
+   }
+  },
+  {
+   "nom": "ClearCorrect",
+   "slug": "clearcorrect",
+   "accroche": "Matériau tricouche et ligne de découpe droite au-dessus du collet.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs de la marque ClearCorrect, propriété du groupe Straumann depuis 2017, présent sur le marché depuis 2006. La planification se fait dans le logiciel ClearPilot, qui donne accès à l'analyse de Bolton, au tableau de séquençage des mouvements, à la superposition et aux cartes d'occlusion. La production est assurée aux États-Unis, au Texas.",
+   "fournisseur_id": "513900e6-2280-473a-96c6-d0348b2c0b7a",
+   "pays_production": "États-Unis",
+   "caracteristiques": {
+    "logiciel": "ClearPilot. Analyse de Bolton, séquençage des mouvements, superposition, cartes d'occlusion.",
+    "materiau": "ClearQuartz, matériau tricouche associant deux couches externes de polymères résilients et une couche interne élastomère. Selon le fabricant, la couche interne assure une force plus constante et les couches externes la résistance à la déchirure et aux colorations.",
+    "soumission": "Empreinte numérique, application Sync pour la transmission des cas",
+    "attachements": "Fonctions cliniques ClearControl. Découpes pour boutons et élastiques, bite ramps antérieurs et postérieurs.",
+    "raffinements": "Découpe dite Performance Trimline, droite et située au-dessus du feston gingival, présentée comme améliorant la rétention par rapport à une découpe festonnée"
+   }
+  },
+  {
+   "nom": "FAS Aligner",
+   "slug": "fas-aligner",
+   "limites": "Forestadent précise que le système ne garantit pas la réalisation complète des mouvements difficiles : des aligneurs supplémentaires, des brackets linguaux, un ancrage squelettique ou des élastiques intermaxillaires peuvent être nécessaires.",
+   "accroche": "Aligneurs créés par les Drs Domingo Martín et Alberto Cañabez, associables aux brackets linguaux 2D.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs de Forestadent conçu pour apporter de la fonction aux traitements par aligneurs. Il se planifie avec le FAS Wizard et un dessin occlusal. Forestadent le présente comme permettant de finir les cas avec peu d'aligneurs et peu de raffinements, et propose un concept hybride avec ses brackets linguaux 2D.",
+   "fournisseur_id": "da4ecad8-82ce-4e7f-9630-bcc3c764cc6d",
+   "caracteristiques": {
+    "logiciel": "FAS Wizard pour la planification, portail FAS en ligne",
+    "soumission": "Scans numériques, d'après le programme de formation Forestadent",
+    "raffinements": "Forestadent annonce un minimum de raffinements ; les cas très complexes peuvent demander des aligneurs supplémentaires ou des brackets linguaux 2D."
+   }
+  },
+  {
+   "nom": "FAS Kids",
+   "slug": "fas-kids",
+   "accroche": "Aligneurs sur mesure pour la denture temporaire et mixte, adaptés à la croissance de l'enfant.",
+   "categorie": "aligneurs",
+   "indications": [
+    "Articulés croisés antérieurs",
+    "Expansion dento-alvéolaire",
+    "Contrôle vertical",
+    "Amélioration du recouvrement",
+    "Malocclusions de classes I, II et III",
+    "Réduction de l'encombrement",
+    "Contrôle des habitudes",
+    "Propulsion mandibulaire",
+    "Prévention des malocclusions futures"
+   ],
+   "presentation": "Gamme d'aligneurs de Forestadent pour les patients en croissance, de la denture temporaire à la denture permanente jeune (de 5 à 12 ans selon Forestadent). Fabriqués sur mesure grâce à la technologie 3D, ils sont adaptés au fil de la croissance. Forestadent les présente comme une alternative aux appareils conventionnels : amovibles pour manger et sans gêne à la phonation.",
+   "fournisseur_id": "da4ecad8-82ce-4e7f-9630-bcc3c764cc6d",
+   "caracteristiques": {
+    "materiau": "Matériau spécifique aux aligneurs FAS Kids, conçu pour épouser l'anatomie dentaire"
+   }
+  },
+  {
+   "nom": "Invisalign",
+   "slug": "invisalign",
+   "accroche": "Le système d'aligneurs le plus installé, avec son écosystème logiciel et ses scanners propriétaires.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs transparents lancé en 1999. La planification passe par le logiciel ClinCheck, et les mouvements sont assistés par des attachements collés sur les dents, que le fabricant nomme SmartForce. Le matériau SmartTrack a remplacé le matériau monocouche EX30 en 2013.",
+   "fournisseur_id": "0717cbf4-7d18-420e-a558-6952d3e861bd",
+   "caracteristiques": {
+    "logiciel": "ClinCheck",
+    "materiau": "SmartTrack, résine polyuréthane multicouche propriétaire, en remplacement du monocouche EX30 (PETG)",
+    "scanners": [
+     "iTero"
+    ],
+    "soumission": "Empreinte numérique, ou empreinte silicone ensuite numérisée par le fabricant",
+    "attachements": "Attachements SmartForce collés sur les dents. Auxiliaires disponibles : bite ramps, precision cuts, power ridge."
+   }
+  },
+  {
+   "nom": "MOV'Aligners",
+   "slug": "mov-aligners",
+   "accroche": "Système d'aligneurs de GC Orthodontics, développé avec Eon Dental.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs lancé par GC Orthodontics en partenariat avec Eon Dental, qui en fournit la technologie. GC l'accompagne de ressources sur les taquets et la réduction amélaire interproximale (IPR), d'instruments dédiés, d'un adhésif spécifique pour aligneurs (GC Aligner Connect) et de sa GC Orthodontics Academy pour la formation.",
+   "fournisseur_id": "ecff9b0e-9818-41b5-87ce-4c54dbdbc4d9",
+   "caracteristiques": {
+    "attachements": "GC publie des ressources dédiées aux taquets, à la réduction amélaire interproximale (IPR) et aux instruments pour MOV'Aligners."
+   }
+  },
+  {
+   "nom": "Smilers",
+   "slug": "smilers",
+   "accroche": "Production française labellisée Origine France Garantie, avec une offre dédiée aux orthodontistes.",
+   "categorie": "aligneurs",
+   "marquage_ce": "Dispositif médical sur mesure de classe IIa. Fabricant certifié ISO 13485.",
+   "presentation": "Aligneurs fabriqués en Provence par Biotech Dental, seul fabricant d'aligneurs transparents labellisé Origine France Garantie. La planification s'appuie sur la suite logicielle Nemotec. L'offre Smilers Expert, destinée aux orthodontistes, donne au praticien la main sur chaque étape du plan de traitement. Le logiciel permet la superposition des fichiers STL, des données CBCT et des photographies du patient pour visualiser les axes radiculaires.",
+   "fournisseur_id": "84578804-b81f-405f-84c7-5e9d9f5adc26",
+   "pays_production": "France",
+   "caracteristiques": {
+    "logiciel": "Suite Nemotec, NemoCast 3D. Offre Smilers Expert pour les orthodontistes.",
+    "materiau": "PETG. Les chutes de production et les dispositifs collectés en fin de traitement sont recyclés par le fabricant.",
+    "soumission": "Empreinte numérique ou empreinte physique",
+    "attachements": "Taquets d'ancrage, taquets optimisés, taquets de rotation et d'extrusion. Boutons, élastiques et chaînettes en finition.",
+    "raffinements": "Contention par gouttières et solution Smilers Fix"
+   }
+  },
+  {
+   "nom": "Spark",
+   "slug": "spark",
+   "accroche": "Plateforme ouverte, deux duretés de matériau, et intégration du CBCT dans la planification.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs d'Ormco, construit autour du logiciel Approver, disponible en version bureau et en version web. Le praticien choisit entre deux matériaux : TruGEN pour le traitement actif, TruGEN XR plus rigide pour la finition et les raffinements. Le logiciel permet d'importer des fichiers DICOM issus d'un CBCT pour visualiser les racines pendant la planification.",
+   "fournisseur_id": "2515e0dc-645c-4354-9a42-a69473fc6197",
+   "caracteristiques": {
+    "logiciel": "Spark Approver, en version bureau et en version web. Interface disponible en français.",
+    "materiau": "TruGEN et TruGEN XR, polymère propriétaire. TruGEN XR a la même épaisseur et la même rétention de force que TruGEN, avec une rigidité supérieure destinée à la finition. Sans BPA, mercure, latex ni phtalates.",
+    "scanners": [
+     "DEXIS IOS",
+     "Tout scanner exportant des fichiers STL"
+    ],
+    "soumission": "Empreinte numérique, plateforme ouverte",
+    "attachements": "Taquets, hooks, bite turbos postérieurs pouvant être ajoutés en cours de planification",
+    "raffinements": "TruGEN et TruGEN XR disponibles sur les commandes de raffinement comme sur les commandes initiales"
+   }
+  },
+  {
+   "nom": "SureSmile Aligner",
+   "slug": "suresmile-aligner",
+   "accroche": "Flux intégré au reste de l'écosystème Dentsply Sirona, imagerie comprise.",
+   "categorie": "aligneurs",
+   "presentation": "Système d'aligneurs de Dentsply Sirona, articulé autour du logiciel SureSmile et de la plateforme infonuagique DS Core. Son intérêt principal tient à l'intégration : les systèmes d'imagerie Orthophos et Axeos du même fabricant communiquent directement avec le logiciel de planification, et les dossiers restent accessibles depuis n'importe quel poste. Un simulateur permet de présenter au fauteuil une projection du résultat esthétique dès le premier enregistrement.",
+   "fournisseur_id": "1212a211-ac2c-45a5-b9fd-6f2dc4bd892c",
+   "caracteristiques": {
+    "delai": "Dossiers et plans de traitement accessibles en ligne, hors du cabinet",
+    "logiciel": "SureSmile Aligner Software, sur la plateforme DS Core. Simulateur de résultat intégré.",
+    "soumission": "Empreinte numérique",
+    "attachements": "Taquets et auxiliaires définis à la planification"
+   }
+  },
+  {
+   "nom": "Clarity Advanced",
+   "slug": "clarity-advanced",
+   "accroche": "Bracket céramique à ligature conventionnelle, disponible précollé.",
+   "categorie": "brackets",
+   "presentation": "Bracket céramique obtenu par injection d'une céramique à grain fin, avec une base contourée spécifique à chaque dent. Le dispositif appelé Stress Concentrator est conçu pour permettre un décollement mésio-distal par simple pression. Disponible non collé ou précollé avec trois systèmes adhésifs, dont APC Flash-Free qui supprime l'étape de retrait des excès.",
+   "fournisseur_id": "075434b7-473d-42ff-b540-c3fc40671276",
+   "caracteristiques": {
+    "base": "Base contourée par dent, surface de collage micro-mordancée. Repères horizontaux et verticaux hydrosolubles pour le positionnement.",
+    "slot": "0.018 et 0.022",
+    "type": "Céramique, ligature conventionnelle",
+    "collage": "Collage direct, disponible non collé ou précollé APC Flash-Free, APC II ou APC PLUS",
+    "ligature": "Ailettes conventionnelles, espace sous ailettes permettant plusieurs modes de ligature",
+    "materiau": "Céramique à grain fin, moulée par injection",
+    "prescription": "MBT et Roth torque élevé"
+   }
+  },
+  {
+   "nom": "Damon Clear 2",
+   "slug": "damon-clear-2",
+   "accroche": "La version céramique du système Damon, interchangeable avec les brackets métalliques de la gamme.",
+   "categorie": "brackets",
+   "presentation": "Bracket céramique autoligaturant passif appartenant au système Damon. Son intérêt principal est la compatibilité complète avec le reste de la gamme : un praticien peut associer des Damon Clear 2 sur le secteur antérieur et des Damon Q2 métalliques en postérieur, avec les tubes SnapLink, Accent Mini ou titane, sans changer de séquence d'arcs ni de protocole.",
+   "fournisseur_id": "2515e0dc-645c-4354-9a42-a69473fc6197",
+   "caracteristiques": {
+    "slot": "0.022",
+    "type": "Céramique, autoligaturant passif",
+    "collage": "Collage direct",
+    "ligature": "Glissière, ouverture et fermeture à l'instrument dédié",
+    "materiau": "Céramique",
+    "prescription": "Prescription Damon"
+   }
+  },
+  {
+   "nom": "Damon Q2",
+   "slug": "damon-q2",
+   "accroche": "Huitième génération du système Damon, en autoligaturant passif métallique.",
+   "categorie": "brackets",
+   "presentation": "Bracket autoligaturant passif d'Ormco, présenté comme la huitième génération du système Damon. Le slot à quatre parois vise un meilleur contrôle des rotations que la génération précédente. Le système est interchangeable avec les brackets Damon Q, les brackets esthétiques Damon Clear2 et les tubes SnapLink, Accent Mini et titane.",
+   "fournisseur_id": "2515e0dc-645c-4354-9a42-a69473fc6197",
+   "caracteristiques": {
+    "base": "Base maillée 80 gauge, embase rhomboïde avec repère vertical de positionnement",
+    "slot": "0.022",
+    "type": "Autoligaturant passif",
+    "collage": "Collage direct",
+    "ligature": "Glissière SpinTek, ouverture et fermeture à l'instrument dédié. Espace sous ailettes conservé pour chaînettes, élastiques et ligatures acier.",
+    "materiau": "Métallique",
+    "prescription": "Prescription Damon, modifiée sur les incisives centrales et latérales maxillaires en torque standard"
+   }
+  },
+  {
+   "nom": "discovery smart",
+   "slug": "discovery-smart",
+   "accroche": "Bracket métallique monobloc, sans soudure, au slot incurvé selon l'arcade.",
+   "categorie": "brackets",
+   "presentation": "Bracket métallique allemand obtenu par moulage par injection de métal, donc d'une seule pièce et sans point de soudure. Sa dimension est réduite d'environ vingt pour cent par rapport au discovery qui l'a précédé, pour une saillie de seulement 0,7 mm. Sa singularité est la courbure mésio-distale du slot, propre à chaque dent et calée sur la forme d'arcade idéale, destinée à réduire la friction.",
+   "fournisseur_id": "3cae23f7-a2ff-4f25-b02e-33c7c149ce51",
+   "pays_production": "Allemagne",
+   "caracteristiques": {
+    "base": "Base maillée à structuration laser brevetée, portant la notation FDI de la dent. Canal de décollement dit Break Point Flex.",
+    "slot": "0.018 et 0.022",
+    "type": "Métallique, ligature conventionnelle",
+    "torque": "Saillie de 0,7 mm. Contour de slot incurvé mésio-distalement, individualisé par dent.",
+    "collage": "Collage direct",
+    "ligature": "Ailettes conventionnelles, larges contre-dépouilles. Crochets à tête champignon sur canines et prémolaires.",
+    "materiau": "Acier inoxydable, fabrication monobloc par moulage par injection de métal, sans soudure",
+    "prescription": "Roth et MBT, dans la version du fabricant"
+   }
+  },
+  {
+   "nom": "Empower 2",
+   "slug": "empower-2",
+   "accroche": "Un même système décliné en passif, en interactif, ou les deux sur la même arcade.",
+   "categorie": "brackets",
+   "presentation": "Système autoligaturant proposé en version entièrement passive, entièrement interactive, ou en combinaison des deux sur une même arcade, ce que le fabricant appelle Dual Activation. Dans cette configuration, les brackets interactifs sont posés sur le secteur antérieur pour le contrôle du torque et des rotations en finition, et les brackets passifs sur le secteur postérieur pour la mécanique de glissement. Les valeurs d'in et out étant communes aux deux conceptions, le mélange n'impose aucune compensation de premier ordre sur l'arc.",
+   "fournisseur_id": "9c5da17c-ba23-4c90-aa1b-34fed1175f94",
+   "caracteristiques": {
+    "base": "Base micro-mordancée dite Maximum Retention. Codage couleur par dent.",
+    "type": "Métallique ou céramique, autoligaturant passif, interactif, ou combiné",
+    "torque": "In et out communs aux versions passive et interactive, ce qui permet de les associer sans compensation de premier ordre",
+    "collage": "Collage direct. Crochets bas profil en option.",
+    "ligature": "Clip. En version interactive, il capture passivement les arcs fins et engage activement les arcs épais. En version passive, il capture passivement toutes les sections.",
+    "materiau": "Acier inoxydable ou céramique. Clip en alliage chrome cobalt traité thermiquement.",
+    "prescription": "Plusieurs prescriptions au catalogue"
+   }
+  },
+  {
+   "nom": "EXPERIENCE mini metal",
+   "slug": "experience-mini-metal",
+   "accroche": "Autoligaturant mini à fente fraisée en CNC, disponible en plusieurs prescriptions dont TGO.",
+   "categorie": "brackets",
+   "presentation": "Bracket bi-plot autoligaturant en métal de la gamme EXPERIENCE, fabriqué par TOMY au Japon pour GC Orthodontics. Il combine un profil plat et une taille réduite, avec une fente fraisée en CNC et une gorge à triple chanfrein qui facilite l'engagement de l'arc.",
+   "fournisseur_id": "ecff9b0e-9818-41b5-87ce-4c54dbdbc4d9",
+   "pays_production": "Japon",
+   "caracteristiques": {
+    "base": "Base anatomique micro-sablée (maille 80), marquage laser d'identification de la dent",
+    "slot": "018 ou 022, fente fraisée en CNC",
+    "type": "Autoligaturant à clip, métal (version Rhodium disponible)",
+    "torque": "Torque intégré à la base du bracket",
+    "collage": "GC Ortho Connect recommandé par le fabricant : système en une étape, primer intégré au composite",
+    "ligature": "Clip autoligaturant avec deux méthodes d'ouverture",
+    "materiau": "Métal injecté (MIM)",
+    "prescription": "TGO, CCO, MBT Type, Roth Type, Extra Torque, ou passif (Damon Rx)"
+   }
+  },
+  {
+   "nom": "In-Ovation R",
+   "slug": "in-ovation-r",
+   "accroche": "Autoligaturant à clip interactif, passif sur les arcs fins et actif sur les arcs pleins.",
+   "categorie": "brackets",
+   "marquage_ce": "Dispositif médical de classe IIa. Organisme certificateur Emergo Europe. Contient du nickel et du chrome.",
+   "presentation": "Bracket métallique autoligaturant dont le clip est dit interactif : il laisse le jeu à l'arc tant que la section reste faible, et vient l'engager activement lorsque l'arc devient plus épais. Le praticien passe donc d'un comportement passif au nivellement à un contrôle du torque et des rotations en finition, sans changer de bracket. Le torque est intégré à la base.",
+   "fournisseur_id": "1212a211-ac2c-45a5-b9fd-6f2dc4bd892c",
+   "caracteristiques": {
+    "base": "Base maillée simple, identification par notation de Palmer gravée au laser et pastille de couleur sur l'ailette disto-gingivale",
+    "slot": "0.018 x 0.025 et 0.022 x 0.028",
+    "type": "Métallique, autoligaturant interactif",
+    "torque": "Torque intégré à la base",
+    "collage": "Collage direct, crochets soudés au laser",
+    "ligature": "Clip interactif. Passif sur les arcs de faible section, actif sur les arcs de forte section.",
+    "materiau": "Acier inoxydable",
+    "prescription": "Base Rx, dont les valeurs correspondent à la prescription Roth, et autres prescriptions au catalogue"
+   }
+  },
+  {
+   "nom": "Mini Sprint II",
+   "slug": "mini-sprint-ii",
+   "accroche": "Bracket métallique monobloc, version plus petite et plus discrète du Sprint II.",
+   "categorie": "brackets",
+   "presentation": "Bracket de la famille Sprint de Forestadent, fabriqué en une seule pièce d'acier inoxydable médical sans nickel. Plus petit et plus bas que le Sprint II, il conserve des ailettes profondes pour la double ligature et les élastiques, et un repère de ligne médiane continu pour faciliter le positionnement.",
+   "fournisseur_id": "da4ecad8-82ce-4e7f-9630-bcc3c764cc6d",
+   "pays_production": "Allemagne",
+   "caracteristiques": {
+    "base": "Base anatomique à dentelure horizontale, bord périphérique et biseaux mésial et distal pour faciliter la dépose",
+    "slot": "018 ou 022",
+    "type": "Métallique, conventionnel (ligature par élastique ou fil)",
+    "ligature": "Ailettes profondes pour la double ligature et les élastiques",
+    "materiau": "Acier inoxydable médical sans nickel, pièce monobloc",
+    "prescription": "McLaughlin/Bennett 5.0, FACE Evolution II, McLaughlin/Bennett/Trevisi, selon les références"
+   }
+  },
+  {
+   "nom": "Victory Series",
+   "slug": "victory-series",
+   "accroche": "Bracket métallique jumelé, disponible dans un très grand nombre de prescriptions.",
+   "categorie": "brackets",
+   "presentation": "Bracket métallique à ligature conventionnelle, décliné en version standard et en version Low Profile de dimension occluso-gingivale réduite. Sa particularité tient à l'étendue du catalogue de prescriptions, qui dépasse largement le couple Roth et MBT habituel. Le torque est intégré à la base plutôt qu'au slot, ce qui aligne les slots une fois le nivellement obtenu.",
+   "fournisseur_id": "075434b7-473d-42ff-b540-c3fc40671276",
+   "caracteristiques": {
+    "base": "Base maillée 80 gauge épousant la courbure dentaire, angles arrondis, trait de repère selon le grand axe",
+    "slot": "0.018 et 0.022",
+    "type": "Métallique, ligature conventionnelle, jumelé",
+    "torque": "Torque intégré à la base, alignement des slots après nivellement",
+    "collage": "Collage direct, disponible non collé ou précollé APC II et APC PLUS",
+    "ligature": "Ailettes conventionnelles, contre-dépouilles profondes. Ailettes des prémolaires légèrement étendues et décalées vers le gingival.",
+    "materiau": "Acier inoxydable",
+    "prescription": "MBT, Roth, Alexander, Andrews, Ricketts, Sondhi, Hilgers, Samson, Bench, ZeroBase et Level Anchorage, dans la version du fabricant"
+   }
+  },
+  {
+   "nom": "iTero Lumina",
+   "slug": "itero-lumina",
+   "accroche": "La caméra du flux Invisalign, avec ses outils de simulation intégrés.",
+   "categorie": "cameras",
+   "presentation": "Caméra intra-orale d'Align Technology, construite autour du flux Invisalign dont elle est l'entrée naturelle. Les modules d'acquisition ont été déplacés vers l'extrémité de la pièce à main, ce qui donne une pièce à main plus fine que la génération Element. Son intérêt principal pour un praticien qui travaille en aligneurs tient aux outils attachés : simulateur de résultat Invisalign, occlusogramme, et comparaison dans le temps entre deux enregistrements du même patient.",
+   "fournisseur_id": "0717cbf4-7d18-420e-a558-6952d3e861bd",
+   "caracteristiques": {
+    "embouts": "Embouts à usage unique",
+    "logiciel": "Logiciel iTero. Simulateur de résultat Invisalign, occlusogramme, comparaison dans le temps, suite de santé orale.",
+    "poudrage": "Non requis",
+    "ouverture": "Flux conçu autour de l'écosystème Align. Vérifier les conditions d'export et d'interopérabilité auprès du fournisseur avant tout achat.",
+    "technologie": "Acquisition multidirectionnelle, six caméras. Champ de capture élargi par rapport à la génération Element selon le fabricant.",
+    "applications": "Prise d'empreinte pour aligneurs, simulation de résultat au fauteuil, suivi comparatif entre enregistrements"
+   }
+  },
+  {
+   "nom": "Medit i900",
+   "slug": "medit-i900",
+   "accroche": "La plus légère du marché grand public, avec les trois formats d'export ouverts.",
+   "categorie": "cameras",
+   "presentation": "Caméra intra-orale coréenne dont l'argument principal est le poids : 165 g pour la pièce à main, contre 245 g pour la génération précédente et environ 300 g pour les caméras concurrentes de même gamme. Le câble a lui aussi été allégé, ce qui ramène la charge ressentie à moins de 35 g. C'est une caméra filaire, à rebours de la tendance au sans-fil, et l'architecture logicielle est ouverte : l'export STL se fait sans condition.",
+   "fournisseur_id": "c0d6636b-d6e7-423a-92a4-865fd64e3734",
+   "caracteristiques": {
+    "poids": "165 g pour la pièce à main, 35 mm de largeur. Charge ressentie du câble inférieure à 35 g.",
+    "export": [
+     "STL",
+     "PLY",
+     "OBJ"
+    ],
+    "embouts": "Embouts vendus séparément, plusieurs largeurs disponibles",
+    "logiciel": "Medit Link. Format propriétaire meditmesh.",
+    "poudrage": "Non requis",
+    "ouverture": "Architecture logicielle ouverte. Export STL, PLY et OBJ vers le laboratoire de son choix, sans module payant.",
+    "connectique": "Filaire. Une déclinaison mobile permet l'usage avec une tablette.",
+    "technologie": "Acquisition optique, imagerie 10 bits. Fréquence d'acquisition supérieure à 60 images par seconde avec l'embout moyen.",
+    "applications": "Prise d'empreinte, transmission au laboratoire, flux ouvert vers les logiciels tiers"
+   }
+  },
+  {
+   "nom": "Primescan 2",
+   "slug": "primescan-2",
+   "accroche": "Acquisition intégrée à la plateforme DS Core, sans poste de travail dédié.",
+   "categorie": "cameras",
+   "presentation": "Caméra intra-orale de Dentsply Sirona, conçue pour fonctionner avec la plateforme infonuagique DS Core plutôt qu'avec une unité de traitement locale. Elle s'inscrit dans le même ensemble que le logiciel SureSmile et les systèmes d'imagerie Orthophos et Axeos du même fabricant, ce qui en fait un choix cohérent pour un cabinet déjà équipé chez Dentsply Sirona.",
+   "fournisseur_id": "1212a211-ac2c-45a5-b9fd-6f2dc4bd892c",
+   "caracteristiques": {
+    "export": [
+     "STL",
+     "PLY"
+    ],
+    "logiciel": "DS Core. Communication directe avec SureSmile et avec les systèmes d'imagerie Orthophos et Axeos.",
+    "poudrage": "Non requis",
+    "ouverture": "Export STL et PLY par la plateforme DS Core. Vérifier les conditions exactes de transmission au laboratoire auprès du fournisseur.",
+    "technologie": "Acquisition optique. Format propriétaire DXD.",
+    "applications": "Prise d'empreinte, transmission au laboratoire, alimentation du flux SureSmile"
+   }
+  },
+  {
+   "nom": "TRIOS 5",
+   "slug": "trios-5",
+   "accroche": "Sans fil, embout autoclavable fermé, export ouvert.",
+   "categorie": "cameras",
+   "presentation": "Caméra intra-orale de 3Shape, la plus légère et la plus compacte de sa gamme. Elle fonctionne sur batterie, avec trois batteries interchangeables fournies et un chargeur à deux emplacements, ce qui permet de tenir une journée sans interruption. La conception dite hygiénique repose sur un embout autoclavable fermé, un miroir scellé derrière un verre saphir et un manchon à usage unique. Aucun calibrage n'est nécessaire.",
+   "fournisseur_id": "fe6fd65c-cccf-4720-b434-01ed31a66211",
+   "caracteristiques": {
+    "poids": "Environ 290 à 300 g pour la pièce à main",
+    "export": [
+     "STL",
+     "PLY",
+     "DCM"
+    ],
+    "embouts": "Embout autoclavable fermé, manchon à usage unique, miroir scellé sous verre saphir",
+    "logiciel": "TRIOS Software, plateforme Unite Cloud. Partage entre salles par TRIOS Share.",
+    "poudrage": "Non requis",
+    "ouverture": "Export STL disponible sans restriction. L'intégration directe vers un logiciel tiers peut nécessiter un module optionnel facturé séparément.",
+    "connectique": "Sans fil en Wi-Fi ou filaire en USB-C, les deux modes n'étant pas simultanés. Trois batteries interchangeables.",
+    "technologie": "Acquisition optique, moteur ScanAssist. Modèle en couleur ou monochrome.",
+    "applications": "Prise d'empreinte, suivi de traitement, transmission au laboratoire"
+   }
+  },
+  {
+   "nom": "Carriere Motion 3D",
+   "slug": "carriere-motion-3d",
+   "accroche": "Correction sagittale en début de traitement, avant la phase multiattache ou aligneurs.",
+   "categorie": "correcteurs_classe",
+   "indications": [
+    "Classe II",
+    "Classe III",
+    "Dérotation des premières molaires maxillaires mésioversées"
+   ],
+   "presentation": "Barre rigide collée de la canine à la première molaire, utilisée en début de traitement selon l'approche dite sagittal first. La force de distalisation est appliquée par des élastiques intermaxillaires tendus entre le crochet antérieur et la molaire mandibulaire. L'appui molaire à rotule autorise la version et la rotation de la première molaire maxillaire. Une version courte, allant de la première prémolaire à la première molaire, existe lorsque la canine ne peut pas servir d'appui.",
+   "fournisseur_id": "29fb2917-f6fd-4f80-9ce1-13c3ada37437",
+   "caracteristiques": {
+    "duree": "Les séries publiées rapportent des phases de correction allant d'environ 5 mois à environ 12 mois selon les échantillons.",
+    "ancrage": "Ancrage mandibulaire nécessaire. Les protocoles publiés décrivent une gouttière de type Essix modifiée, un arc lingual, des dispositifs d'ancrage osseux ou un arc mandibulaire collé.",
+    "tailles": [
+     "Version standard, canine à première molaire",
+     "Version courte, première prémolaire à première molaire"
+    ],
+    "materiau": "Barre rigide collée",
+    "protocole": "Élastiques intermaxillaires lourds. Les protocoles publiés décrivent 6 oz le premier mois puis 8 oz jusqu'à obtention d'une classe I molaire et canine bilatérale.",
+    "correction": "Classe II et classe III, selon la version de l'appareil",
+    "association": "Suivi d'une phase multiattache ou d'aligneurs. Des cas d'association avec aligneurs actifs sur l'arcade opposée sont décrits dans la littérature."
+   }
+  },
+  {
+   "nom": "EF Line",
+   "slug": "ef-line",
+   "limites": "C'est la gamme la plus présente dans les publications récentes sur les appareils préfabriqués, avec des études céphalométriques sur des suivis d'environ douze à quatorze mois rapportant des modifications sagittales et des variations des dimensions des voies aériennes. Ces travaux portent sur des effectifs réduits et, pour plusieurs d'entre eux, sans groupe témoin non traité. Le niveau de preuve global de cette famille de dispositifs reste débattu.",
+   "accroche": "Gamme française préfabriquée, la plus documentée de sa catégorie dans la littérature récente.",
+   "categorie": "education_fonctionnelle",
+   "indications": [
+    "Classe II avec rétrognathie mandibulaire",
+    "Classe III en denture mixte",
+    "Supraclusie",
+    "Respiration buccale",
+    "Succion labiale"
+   ],
+   "presentation": "Gamme de dispositifs myofonctionnels préfabriqués du fabricant français Orthoplus, établi à Igny. Sa conception reprend des éléments fonctionnels identifiables : rampe linguale et élévateur destinés à guider la position de repos de la langue, boucliers de type Fränkel pour le développement de l'arcade maxillaire, et empreintes dentaires sur les deux arcades pour l'alignement et la rétention. La gamme comprend des versions dédiées à la classe III et un dispositif de rétention.",
+   "fournisseur_id": "efca9f67-5a28-4b13-a326-6238221cb010",
+   "caracteristiques": {
+    "age": "Denture mixte, patients en croissance",
+    "tailles": "Plusieurs tailles préfabriquées, sans empreinte ni laboratoire",
+    "materiau": "Élastomère souple",
+    "protocole": "Versions distinctes selon l'indication, dont une classe III et un dispositif de rétention et d'interdigitation",
+    "duree_port": "Port principalement nocturne, associé à un port diurne selon le protocole",
+    "association": "Utilisable en association avec une rééducation myofonctionnelle",
+    "type_dispositif": "Gouttière myofonctionnelle préfabriquée"
+   }
+  },
+  {
+   "nom": "Froggymouth",
+   "slug": "froggymouth",
+   "limites": "Contre-indiqué en cas de maintien des habitudes de succion, de palais trop étroit pour permettre une posture linguale haute, ou de déséquilibre occlusal majeur empêchant la stabilisation mandibulaire. Incompatible avec un disjoncteur ou un quad hélix occupant l'espace palatin, la rééducation ne pouvant débuter qu'après leur dépose. La participation des parents est présentée comme déterminante pour le résultat.",
+   "accroche": "Dispositif labial porté quinze minutes par jour, sans exercice ni participation active.",
+   "categorie": "education_fonctionnelle",
+   "indications": [
+    "Déglutition atypique",
+    "Mauvaise posture linguale",
+    "Respiration buccale ou mixte"
+   ],
+   "presentation": "Dispositif français conçu par le docteur Patrick Fellus à l'hôpital Robert Debré, décrit par son auteur comme une rééducation par voie anoétique, c'est-à-dire sans participation consciente du patient. Il se porte entre les lèvres et non dans l'arcade, ce qui le rend compatible avec la plupart des appareillages en place. Son mode d'action revendiqué est l'inhibition de la séquence de déglutition primaire, qui doit conduire à l'automatisation d'une nouvelle praxie. Le temps de port est volontairement bref, ce qui facilite l'observance.",
+   "fournisseur_id": "20f445cb-1d9f-4953-b7c8-f60e9346b889",
+   "caracteristiques": {
+    "age": "À partir de 3 ans, également adolescents et adultes",
+    "tailles": "Trois tailles",
+    "protocole": "Séance initiale, séances intermédiaires puis séance finale. Le fabricant recommande de ne pas détailler le mécanisme au patient.",
+    "duree_port": "15 minutes par jour, en une séance, pendant plusieurs mois. Le fabricant indique qu'un port supérieur n'apporte pas de bénéfice supplémentaire.",
+    "association": "Compatible avec bagues, aligneurs et plaques de Hawley, le port étant labial",
+    "type_dispositif": "Dispositif labial préfabriqué, porté entre les lèvres"
+   }
+  },
+  {
+   "nom": "LM-Activator",
+   "slug": "lm-activator",
+   "limites": "Même réserve que pour l'ensemble des appareils préfabriqués : les travaux publiés sont peu nombreux et de qualité méthodologique inégale, et les comparaisons avec les appareils fonctionnels sur mesure donnent des résultats contrastés.",
+   "accroche": "Activateur préfabriqué finlandais, porté principalement la nuit.",
+   "categorie": "education_fonctionnelle",
+   "indications": [
+    "Classe II en denture mixte",
+    "Habitudes de succion",
+    "Respiration buccale"
+   ],
+   "presentation": "Dispositif myofonctionnel préfabriqué du fabricant finlandais LM-Dental, appartenant à la même famille que le Myobrace et la gamme Éducation Fonctionnelle. Il reprend les composants des appareils fonctionnels classiques sous une forme prête à l'emploi, en plusieurs tailles, sans empreinte ni travail de laboratoire.",
+   "fournisseur_id": "d538fac4-385f-47ce-9f64-5949d547272f",
+   "caracteristiques": {
+    "age": "Denture mixte",
+    "tailles": "Plusieurs tailles préfabriquées",
+    "materiau": "Silicone ou polyuréthane",
+    "duree_port": "Port principalement nocturne",
+    "association": "Utilisable en association avec une rééducation myofonctionnelle",
+    "type_dispositif": "Activateur préfabriqué"
+   }
+  },
+  {
+   "nom": "Myobrace",
+   "slug": "myobrace",
+   "limites": "Le niveau de preuve de cette famille de dispositifs est débattu. Plusieurs essais comparatifs et méta-analyses opposent les appareils préfabriqués aux appareils fonctionnels classiques, Twin Block et activateur, avec des résultats contrastés, certains travaux concluant à une supériorité de l'activateur sur les mesures squelettiques. La littérature disponible reste limitée en nombre et en qualité méthodologique.",
+   "accroche": "Système par étapes du fabricant à l'origine des appareils myofonctionnels préfabriqués.",
+   "categorie": "education_fonctionnelle",
+   "indications": [
+    "Habitudes de succion",
+    "Respiration buccale",
+    "Interposition linguale",
+    "Classe II en denture mixte"
+   ],
+   "presentation": "Système australien de gouttières myofonctionnelles préfabriquées, successeur du Trainer lancé en 1992 par le même fabricant. Comme tous les dispositifs de cette famille, il s'agit d'appareils non individualisés, disponibles en plusieurs tailles, en matériau élastomère souple, qui évitent la prise d'empreinte et le passage au laboratoire. Le fabricant décline plusieurs gammes selon l'indication, dont une consacrée aux troubles respiratoires et articulaires.",
+   "fournisseur_id": "c89df07e-ef58-453f-b83b-2cc00a542ba9",
+   "caracteristiques": {
+    "age": "Enfant et adolescent, gammes distinctes selon l'âge et l'indication",
+    "tailles": "Plusieurs tailles préfabriquées, sans empreinte ni laboratoire",
+    "materiau": "Élastomère souple",
+    "duree_port": "Port diurne limité associé à un port nocturne, selon le protocole du fabricant",
+    "association": "Utilisable en association avec une rééducation myofonctionnelle",
+    "type_dispositif": "Gouttière myofonctionnelle préfabriquée, système par étapes"
+   }
+  },
+  {
+   "nom": "Orthalis",
+   "slug": "orthalis",
+   "accroche": "Logiciel de gestion conçu pour l'orthodontie, avec céphalométrie et passerelles métier.",
+   "categorie": "logiciels_gestion",
+   "presentation": "Suite française destinée aux cabinets d'orthodontie, éditée depuis plus de vingt ans. Au socle de gestion s'ajoutent des modules propres à la spécialité, dont une analyse céphalométrique à tracés automatiques et un module consacré à l'examen et à la rééducation de la ventilation. L'interface est modulable par poste, par utilisateur et par cabinet, avec ouverture simultanée de plusieurs fiches patient.",
+   "fournisseur_id": "4b26d235-2bab-442f-82e8-b4dc5463a575",
+   "pays_production": "France",
+   "caracteristiques": {
+    "modules": [
+     "Agenda multi-praticien",
+     "Fiche patient et questionnaires médicaux",
+     "Facturation, relance et encaissement",
+     "Gestion des actes et des plans de traitement",
+     "Renouvellement automatique des demandes d'accord préalable",
+     "Gestion des stocks",
+     "Courriers types et publipostage",
+     "Analyse céphalométrique à tracés automatiques",
+     "Module ventilation"
+    ],
+    "imagerie": "Intégration des photographies, radiographies, diagnostics et tracés dans la fiche patient",
+    "editeur_pays": "France",
+    "interoperabilite": "Passerelles déclarées avec Doctolib, Spark, DentalMonitoring et 3Shape, ainsi qu'avec des logiciels de radiologie et la suite bureautique",
+    "teletransmission": "Télétransmission SESAM-Vitale, assurée via un prestataire tiers",
+    "specificite_ortho": "Gestion automatique des statuts patients, plans de traitement, devis et factures, prise de rendez-vous multiples, planning à semaines types"
+   }
+  },
+  {
+   "nom": "Ortholeader",
+   "slug": "ortholeader",
+   "accroche": "Gestion de cabinet d'orthodontie avec fenêtre dédiée au secrétariat.",
+   "categorie": "logiciels_gestion",
+   "presentation": "Solution française pour cabinets d'orthodontie, construite autour d'une séparation nette entre le suivi clinique et l'administratif : le secrétariat dispose de sa propre fenêtre, qui n'expose que les informations de gestion. L'ensemble couvre le dossier patient, la facturation et le suivi des échéances, avec un agenda modulable.",
+   "fournisseur_id": "c8f2d723-f9b0-4895-a0a9-86146b2975be",
+   "pays_production": "France",
+   "caracteristiques": {
+    "modules": [
+     "Agenda modulable",
+     "Dossier administratif et clinique séparés",
+     "Suivi des honoraires et des échéances",
+     "Signature électronique",
+     "Statistiques de performance du cabinet",
+     "Questionnaires médicaux paramétrables",
+     "Gestion des stocks",
+     "Export comptable"
+    ],
+    "editeur_pays": "France",
+    "interoperabilite": "Passerelle Doctolib avec synchronisation des patients et des rendez-vous",
+    "teletransmission": "Logiciel de télétransmission agréé SESAM-Vitale. Gestion du tiers payant caisse et mutuelle.",
+    "specificite_ortho": "Demandes d'accord préalable automatisées, fenêtre secrétariat dédiée, suivi clinique intégré sans logiciel tiers"
+   }
+  },
+  {
+   "nom": "Dolphin Imaging",
+   "slug": "dolphin-imaging",
+   "accroche": "La référence historique du tracé céphalométrique et de la simulation de traitement.",
+   "categorie": "logiciels_ortho",
+   "presentation": "Suite américaine d'imagerie et de planification, largement installée dans les cursus universitaires nord-américains d'orthodontie et de chirurgie maxillo-faciale. Elle couvre le tracé céphalométrique et les superpositions d'évolution, la simulation de traitement en vue latérale avec assistants d'objectifs thérapeutiques, et les modèles d'étude numériques.",
+   "fournisseur_id": "ca4383ad-c48f-429c-a71a-ba860ac2560c",
+   "caracteristiques": {
+    "usage": "Tracé céphalométrique et superpositions, simulation de traitement en vue latérale, modèles d'étude numériques, reconstruction de céphalogrammes et de panoramiques à partir d'un volume CBCT",
+    "formats": [
+     "STL",
+     "OBJ",
+     "DICOM"
+    ],
+    "modules": [
+     "Ceph Tracing",
+     "Treatment Simulation",
+     "Digital Study Model",
+     "Système de courriers types"
+    ],
+    "hebergement": "Local, base de données SQL",
+    "editeur_pays": "États-Unis",
+    "superposition": "Superpositions céphalométriques d'évolution. Rendu combiné du volume CBCT, de photographies en deux ou trois dimensions, des voies aériennes et des dents numérisées.",
+    "interoperabilite": "Compatible avec toute caméra ou scanner exportant en STL ou OBJ"
+   }
+  },
+  {
+   "nom": "OnyxCeph",
+   "slug": "onyxceph",
+   "accroche": "L'une des plus vastes bibliothèques d'analyses céphalométriques, en licence perpétuelle possible.",
+   "categorie": "logiciels_ortho",
+   "presentation": "Logiciel allemand de bureau consacré à l'analyse céphalométrique et aux modèles numériques. Sa particularité est l'étendue de sa bibliothèque d'analyses, qui dépasse la cinquantaine et va bien au-delà des analyses courantes. Les données restent stockées localement. Il est proposé en plusieurs niveaux, avec une option d'achat définitif plutôt qu'un abonnement, ce qui le distingue des solutions infonuagiques apparues récemment.",
+   "fournisseur_id": "4937b18c-7d6e-4121-a3e6-dc80bf4a59e3",
+   "pays_production": "Allemagne",
+   "caracteristiques": {
+    "usage": "Analyse céphalométrique, modèles d'étude numériques, planification",
+    "modules": [
+     "Bibliothèque d'analyses céphalométriques",
+     "Module de modèles d'étude en option"
+    ],
+    "modele_eco": "Plusieurs niveaux de licence, avec possibilité d'achat définitif ou de licence annuelle. Fonctionne sous Windows uniquement, installation locale requise.",
+    "hebergement": "Local, stockage des données sur le poste ou le serveur du cabinet",
+    "editeur_pays": "Allemagne"
+   }
+  },
+  {
+   "nom": "Planmeca Romexis",
+   "slug": "planmeca-romexis",
+   "accroche": "Suite d'imagerie très ouverte, avec superposition de deux volumes CBCT.",
+   "categorie": "logiciels_ortho",
+   "presentation": "Suite finlandaise d'imagerie couvrant la deux et la trois dimensions. Pour l'orthodontie, elle permet d'analyser la symétrie squelettique, de repérer les dents incluses et surnuméraires, d'évaluer les résorptions radiculaires, et de reconstruire des céphalogrammes et des panoramiques depuis un volume CBCT. Elle superpose deux volumes CBCT du même patient, ce qui sert au suivi orthodontique comme au contrôle post-chirurgical. Un module dédié permet l'examen bilatéral simultané des articulations temporo-mandibulaires, avec repérage automatique des condyles.",
+   "fournisseur_id": "d638969c-7ff9-4f2b-853f-14fb0dea307f",
+   "pays_production": "Finlande",
+   "caracteristiques": {
+    "usage": "Imagerie deux et trois dimensions, analyse céphalométrique, analyse de la symétrie squelettique, examen des articulations temporo-mandibulaires, évaluation des voies aériennes",
+    "formats": [
+     "DICOM",
+     "STL",
+     "PLY",
+     "OBJ",
+     "JPEG",
+     "TIFF",
+     "PNG",
+     "BMP"
+    ],
+    "modele_eco": "Le module d'analyse céphalométrique et la partie CFAO fonctionnent sous Windows uniquement",
+    "hebergement": "Local ou service infonuagique de transfert d'images",
+    "editeur_pays": "Finlande",
+    "superposition": "Superposition de deux volumes CBCT du même patient. Conversion d'un volume DICOM en modèle surfacique exportable en STL.",
+    "interoperabilite": "Export vers 3Shape et exocad, interfaces TWAIN, VDDS et PMBridge, lancement direct de portails de laboratoire et de services tiers"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "code": "aligneurs",
+   "libelle": "Aligneur",
+   "pluriel": "Aligneurs"
+  },
+  {
+   "code": "brackets",
+   "libelle": "Bracket",
+   "pluriel": "Brackets"
+  },
+  {
+   "code": "correcteurs_classe",
+   "libelle": "Correcteur de classe",
+   "pluriel": "Correcteurs de classe"
+  },
+  {
+   "code": "cameras",
+   "libelle": "Caméra intra-orale",
+   "pluriel": "Caméras intra-orales"
+  },
+  {
+   "code": "logiciels_gestion",
+   "libelle": "Logiciel de gestion",
+   "pluriel": "Logiciels de gestion de cabinet"
+  },
+  {
+   "code": "logiciels_ortho",
+   "libelle": "Logiciel d'orthodontie",
+   "pluriel": "Logiciels d'orthodontie et d'imagerie"
+  },
+  {
+   "code": "education_fonctionnelle",
+   "libelle": "Dispositif d'éducation fonctionnelle",
+   "pluriel": "Éducation fonctionnelle"
+  }
+ ],
+ "fournisseurs": [
+  {
+   "id": "fe6fd65c-cccf-4720-b434-01ed31a66211",
+   "nom": "3Shape",
+   "pays": "Danemark",
+   "site": "https://www.3shape.com",
+   "slug": "3shape",
+   "partenaire": false
+  },
+  {
+   "id": "0717cbf4-7d18-420e-a558-6952d3e861bd",
+   "nom": "Align Technology",
+   "pays": "États-Unis",
+   "site": "https://www.aligntech.com",
+   "slug": "align-technology",
+   "partenaire": false
+  },
+  {
+   "id": "9c5da17c-ba23-4c90-aa1b-34fed1175f94",
+   "nom": "American Orthodontics",
+   "pays": "États-Unis",
+   "site": "https://www.americanortho.com",
+   "slug": "american-orthodontics",
+   "partenaire": false
+  },
+  {
+   "id": "c0fd9b92-0e65-4ac2-a26c-55eb793e5e77",
+   "nom": "Angelalign Technology",
+   "pays": "Chine",
+   "site": "https://www.angelaligner.com",
+   "slug": "angelalign-technology",
+   "partenaire": false
+  },
+  {
+   "id": "84578804-b81f-405f-84c7-5e9d9f5adc26",
+   "nom": "Biotech Dental Smilers",
+   "pays": "France",
+   "site": "https://pro.biotech-dental.com",
+   "slug": "biotech-dental-smilers",
+   "partenaire": true
+  },
+  {
+   "id": "c8f2d723-f9b0-4895-a0a9-86146b2975be",
+   "nom": "Couleur & Connection",
+   "pays": "France",
+   "site": "https://www.couleuretconnection.com",
+   "slug": "couleur-connection",
+   "partenaire": false
+  },
+  {
+   "id": "3cae23f7-a2ff-4f25-b02e-33c7c149ce51",
+   "nom": "Dentaurum",
+   "pays": "Allemagne",
+   "site": "https://www.dentaurum.de",
+   "slug": "dentaurum",
+   "partenaire": false
+  },
+  {
+   "id": "1212a211-ac2c-45a5-b9fd-6f2dc4bd892c",
+   "nom": "Dentsply Sirona",
+   "pays": "États-Unis",
+   "site": "https://www.dentsplysirona.com",
+   "slug": "dentsply-sirona",
+   "partenaire": false
+  },
+  {
+   "id": "ca4383ad-c48f-429c-a71a-ba860ac2560c",
+   "nom": "Dolphin Imaging",
+   "pays": "États-Unis",
+   "site": "https://www.dolphinimaging.com",
+   "slug": "dolphin-imaging",
+   "partenaire": false
+  },
+  {
+   "id": "20f445cb-1d9f-4953-b7c8-f60e9346b889",
+   "nom": "Froggy & Co",
+   "pays": "France",
+   "site": "https://froggymouth.com",
+   "slug": "froggy-co",
+   "partenaire": false
+  },
+  {
+   "id": "29fb2917-f6fd-4f80-9ce1-13c3ada37437",
+   "nom": "Henry Schein Orthodontics",
+   "pays": "États-Unis",
+   "site": "https://www.henryscheinortho.com",
+   "slug": "henry-schein-orthodontics",
+   "partenaire": false
+  },
+  {
+   "id": "4937b18c-7d6e-4121-a3e6-dc80bf4a59e3",
+   "nom": "Image Instruments",
+   "pays": "Allemagne",
+   "site": "https://www.onyxceph.com",
+   "slug": "image-instruments",
+   "partenaire": false
+  },
+  {
+   "id": "d538fac4-385f-47ce-9f64-5949d547272f",
+   "nom": "LM-Dental",
+   "pays": "Finlande",
+   "site": "https://www.lm-dental.com",
+   "slug": "lm-dental",
+   "partenaire": false
+  },
+  {
+   "id": "c0d6636b-d6e7-423a-92a4-865fd64e3734",
+   "nom": "Medit",
+   "pays": "Corée du Sud",
+   "site": "https://www.medit.com",
+   "slug": "medit",
+   "partenaire": false
+  },
+  {
+   "id": "c89df07e-ef58-453f-b83b-2cc00a542ba9",
+   "nom": "Myofunctional Research Co",
+   "pays": "Australie",
+   "site": "https://myoresearch.com",
+   "slug": "myofunctional-research-co",
+   "partenaire": false
+  },
+  {
+   "id": "2515e0dc-645c-4354-9a42-a69473fc6197",
+   "nom": "Ormco",
+   "pays": "États-Unis",
+   "site": "https://ormco.eu",
+   "slug": "ormco",
+   "partenaire": false
+  },
+  {
+   "id": "4b26d235-2bab-442f-82e8-b4dc5463a575",
+   "nom": "Orthalis",
+   "pays": "France",
+   "site": "https://www.orthalis.com",
+   "slug": "orthalis",
+   "partenaire": false
+  },
+  {
+   "id": "efca9f67-5a28-4b13-a326-6238221cb010",
+   "nom": "Orthoplus",
+   "pays": "France",
+   "site": "https://www.orthoplus.fr",
+   "slug": "orthoplus",
+   "partenaire": false
+  },
+  {
+   "id": "d638969c-7ff9-4f2b-853f-14fb0dea307f",
+   "nom": "Planmeca",
+   "pays": "Finlande",
+   "site": "https://www.planmeca.com",
+   "slug": "planmeca",
+   "partenaire": false
+  },
+  {
+   "id": "075434b7-473d-42ff-b540-c3fc40671276",
+   "nom": "Solventum",
+   "pays": "États-Unis",
+   "site": "https://www.solventum.com",
+   "slug": "solventum",
+   "partenaire": false
+  },
+  {
+   "id": "513900e6-2280-473a-96c6-d0348b2c0b7a",
+   "nom": "Straumann Group",
+   "pays": "Suisse",
+   "site": "https://www.straumann.com",
+   "slug": "straumann-group",
+   "partenaire": false
+  }
+ ]
+}
