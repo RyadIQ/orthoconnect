@@ -7,8 +7,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0F2B4D">
-<title>OnyxCeph (Image Instruments) : fiche | OrthoConnect</title>
-<meta name="description" id="metaDescription" content="OnyxCeph (Image Instruments) : L'une des plus vastes bibliothèques d'analyses céphalométriques, en licence perpétuelle possible. Logiciel allemand de…">
+<title>OnyxCeph Image Instruments | OrthoConnect</title>
+<meta name="description" id="metaDescription" content="OnyxCeph (Image Instruments) : L'une des plus vastes bibliothèques d'analyses céphalométriques, en licence. Fiche détaillée et demande de tarif.">
 <link rel="canonical" id="lienCanonique" href="https://orthoconnect.fr/produits/onyxceph">
 
 <!-- Partage social. Les robots des reseaux ne lancent pas le JavaScript :
@@ -18,8 +18,8 @@
 <meta property="og:site_name" content="OrthoConnect">
 <meta property="og:type" id="ogType" content="website">
 <meta property="og:url" id="ogUrl" content="https://orthoconnect.fr/produits/onyxceph">
-<meta property="og:title" id="ogTitre" content="OnyxCeph (Image Instruments) : fiche | OrthoConnect">
-<meta property="og:description" id="ogDescription" content="OnyxCeph (Image Instruments) : L'une des plus vastes bibliothèques d'analyses céphalométriques, en licence perpétuelle possible. Logiciel allemand de…">
+<meta property="og:title" id="ogTitre" content="OnyxCeph Image Instruments | OrthoConnect">
+<meta property="og:description" id="ogDescription" content="OnyxCeph (Image Instruments) : L'une des plus vastes bibliothèques d'analyses céphalométriques, en licence. Fiche détaillée et demande de tarif.">
 <meta property="og:image" content="https://orthoconnect.fr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3076,7 +3076,7 @@
 </style>
 <link rel="stylesheet" href="/assets/oc-app.css">
 <script src="/assets/oc-art.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"OnyxCeph","description":"Logiciel allemand de bureau consacré à l'analyse céphalométrique et aux modèles numériques. Sa particularité est l'étendue de sa bibliothèque d'analyses, qui dépasse la cinquantaine et va bien au-delà des analyses courantes. Les données restent stockées localement. Il est proposé en plusieurs niveaux, avec une option d'achat définitif plutôt qu'un abonnement, ce qui le distingue des solutions infonuagiques apparues récemment.","category":"Logiciel d'orthodontie","brand":{"@type":"Brand","name":"Image Instruments"},"countryOfOrigin":"Allemagne"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OnyxCeph","description":"Logiciel allemand de bureau consacré à l'analyse céphalométrique et aux modèles numériques. Sa particularité est l'étendue de sa bibliothèque d'analyses, qui dépasse la cinquantaine et va bien au-delà des analyses courantes. Les données restent stockées localement. Il est proposé en plusieurs niveaux, avec une option d'achat définitif plutôt qu'un abonnement, ce qui le distingue des solutions infonuagiques apparues récemment.","inLanguage":"fr","about":{"@type":"Thing","name":"OnyxCeph","description":"L'une des plus vastes bibliothèques d'analyses céphalométriques, en licence perpétuelle possible."}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://orthoconnect.fr/"},{"@type":"ListItem","position":2,"name":"Matériel","item":"https://orthoconnect.fr/produits"},{"@type":"ListItem","position":3,"name":"OnyxCeph","item":"https://orthoconnect.fr/produits/onyxceph"}]}</script>
 <style>#seo-snapshot{display:none}</style>
 <noscript><style>#seo-snapshot{display:block;max-width:760px;margin:0 auto;padding:24px;font:16px/1.6 system-ui,sans-serif}.page{display:none!important}</style></noscript>
@@ -9607,33 +9607,13 @@ async function confirmerDemandeProduit() {
 // croiront.
 
 function ficheProduitJsonLd(p) {
-  const cat = categorieProduit(p.categorie);
-  const f = p.fournisseurs || null;
-
-  const fiche = { '@context': 'https://schema.org', '@type': 'Product', name: p.nom || '' };
-  if (p.presentation) fiche.description = p.presentation;
-  if (f && f.nom) fiche.brand = { '@type': 'Brand', name: f.nom };
-  if (cat || p.categorie) fiche.category = cat ? cat.libelle : p.categorie;
-
-  // Les memes champs que la fiche a l'ecran, dans le meme ordre, sans
-  // les vides. Le libelle, jamais la cle : additionalProperty se lit.
-  const champs = cat && Array.isArray(cat.champs) ? cat.champs : [];
-  const valeurs = p.caracteristiques || {};
-  const proprietes = [];
-
-  champs.forEach(ch => {
-    const v = valeurs[ch.cle];
-    if (!valeurRemplie(v)) return;
-    proprietes.push({
-      '@type': 'PropertyValue',
-      name: ch.libelle,
-      value: Array.isArray(v)
-        ? v.filter(x => String(x == null ? '' : x).trim() !== '').join(', ')
-        : String(v)
-    });
-  });
-
-  if (proprietes.length) fiche.additionalProperty = proprietes;
+  // Pas de type Product : Google l'exige avec un prix, un avis ou une note, que
+  // nous n'avons pas (tarif sur demande). WebPage ne produit aucune erreur.
+  const fiche = { '@context': 'https://schema.org', '@type': 'WebPage', name: p.nom || '', inLanguage: 'fr' };
+  const texte = p.presentation || p.accroche || '';
+  if (texte) fiche.description = texte;
+  fiche.about = { '@type': 'Thing', name: p.nom || '' };
+  if (texte) fiche.about.description = texte;
   return fiche;
 }
 

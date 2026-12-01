@@ -104,6 +104,12 @@ function court(texte, n) {
   return c.slice(0, c.lastIndexOf(' ') > 40 ? c.lastIndexOf(' ') : c.length).replace(/[,;:\s]+$/, '') + '…';
 }
 
+// Titre d'onglet de 60 signes au plus : avec la marque si elle tient, sinon le titre seul.
+function titreP(base, suffixe = ' | OrthoConnect') {
+  const t = String(base || '').replace(/\s+/g, ' ').trim();
+  return t.length + suffixe.length <= 60 ? t + suffixe : court(t, 60);
+}
+
 const paragraphes = (t) =>
   String(t || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
 
@@ -220,7 +226,7 @@ ${f.horaires ? `<li>Horaires : ${esc(f.horaires)}</li>` : ''}
 ${sess.length ? `<h2>Prochaines sessions</h2><ul>${sess.map((s) => `<li>${esc(plage(s.date_debut, s.date_fin))}, ${esc(s.ville)}</li>`).join('')}</ul>` : '<p>Aucune session à venir n\'est annoncée pour le moment.</p>'}
 ${f.prerequis ? `<h2>Public et prérequis</h2>${paragraphes(f.prerequis)}` : ''}
 <p>Les praticiens inscrits peuvent enregistrer cette formation. Informations vérifiées le ${esc(dateFr(f.verifie_le))}.</p>`);
-    ajouter(ch, coquille({ chemin: ch, titre: `${court(f.titre, 52)} | OrthoConnect`, description: desc, jsonld, corps }),
+    ajouter(ch, coquille({ chemin: ch, titre: titreP(({ 'smilers-expert-smile-set-up': 'Formation Smilers Expert et Smile Set Up' })[f.slug] || f.titre), description: desc, jsonld, corps }),
       { lastmod: f.verifie_le, freq: 'weekly', prio: '0.8' });
   }
 
@@ -229,13 +235,22 @@ ${f.prerequis ? `<h2>Public et prérequis</h2>${paragraphes(f.prerequis)}` : ''}
     const ch = `/produits/${p.slug}`;
     const f = fourn(p.fournisseur_id);
     const c = cat(p.categorie);
-    const desc = court(`${p.nom}${f ? ` (${f.nom})` : ''} : ${p.accroche || ''} ${p.presentation || ''}`, 155);
+    const cta = 'Fiche détaillée et demande de tarif.';
+    const debut = `${p.nom}${f ? ` (${f.nom})` : ''} : ${p.accroche || p.presentation || ''}`;
+    const desc = court(debut, 155 - cta.length - 1).replace(/…$/, '').replace(/[.\s]+$/, '') + '. ' + cta;
+    const titreProduit = (() => {
+      const marque = f ? ` ${f.nom}` : '';
+      const genre = c?.libelle ? `, ${c.libelle.toLowerCase()}` : '';
+      for (const t of [`${p.nom}${marque}${genre} | OrthoConnect`, `${p.nom}${marque} | OrthoConnect`, `${p.nom} | OrthoConnect`]) if (t.length <= 60) return t;
+      return `${court(p.nom, 44)} | OrthoConnect`;
+    })();
     const jsonld = [
+      // Pas de type Product : Google l'exige avec un prix, un avis ou une note, que
+      // nous n'avons pas (tarif sur demande). WebPage ne produit aucune erreur.
       {
-        '@context': 'https://schema.org', '@type': 'Product',
-        name: p.nom, description: p.presentation || p.accroche,
-        category: c?.libelle, ...(f ? { brand: { '@type': 'Brand', name: f.nom } } : {}),
-        ...(p.pays_production ? { countryOfOrigin: p.pays_production } : {}),
+        '@context': 'https://schema.org', '@type': 'WebPage',
+        name: p.nom, description: p.presentation || p.accroche, inLanguage: 'fr',
+        about: { '@type': 'Thing', name: p.nom, description: p.accroche || p.presentation },
       },
       fil([['Accueil', '/'], ['Matériel', '/produits'], [p.nom, ch]]),
     ];
@@ -250,7 +265,7 @@ ${carac ? `<h2>Caractéristiques</h2><ul>${carac}</ul>` : ''}
 ${p.limites ? `<h2>Limites</h2>${paragraphes(p.limites)}` : ''}
 ${p.formation_requise ? `<p>Formation requise : ${esc(p.formation_requise)}</p>` : ''}
 <p>Fiche établie d'après la documentation du fabricant. Les praticiens inscrits peuvent demander un tarif.</p>`);
-    ajouter(ch, coquille({ chemin: ch, titre: `${court(f ? `${p.nom} (${f.nom})` : p.nom, 44)} : fiche | OrthoConnect`, description: desc, jsonld, corps }),
+    ajouter(ch, coquille({ chemin: ch, titre: titreProduit, description: desc, jsonld, corps }),
       { lastmod: (p.modifie_le || AUJOURDHUI).slice(0, 10), freq: 'monthly', prio: '0.7' });
   }
 
@@ -281,7 +296,7 @@ ${c.edition ? `<li>Édition : ${esc(c.edition)}</li>` : ''}
 ${c.url_officiel ? `<li>Site officiel : <a href="${attr(c.url_officiel)}" rel="noopener">${esc(c.url_officiel)}</a></li>` : ''}
 </ul>
 <p>Dates vérifiées le ${esc(dateFr(c.verifie_le))}.</p>`);
-    ajouter(ch, coquille({ chemin: ch, titre: `${court(c.nom, 54)} | OrthoConnect`, description: desc, jsonld, corps }),
+    ajouter(ch, coquille({ chemin: ch, titre: titreP(c.nom), description: desc, jsonld, corps }),
       { lastmod: c.verifie_le, freq: 'monthly', prio: '0.6' });
   }
 
@@ -296,7 +311,7 @@ ${c.url_officiel ? `<li>Site officiel : <a href="${attr(c.url_officiel)}" rel="n
 <h1>${esc(j.titre)}</h1>
 <p>${esc(contrat)} · ${esc(j.ville)}${j.departement ? ` (${esc(j.departement)})` : ''} · publiée le ${esc(dateFr(j.publie_le))}</p>
 <p>Le nom du cabinet et les coordonnées sont communiqués aux praticiens inscrits et validés.</p>`);
-    ajouter(ch, coquille({ chemin: ch, titre: `${court(j.titre, 50)} | Emploi orthodontie`, description: desc, ogType: 'article',
+    ajouter(ch, coquille({ chemin: ch, titre: titreP(j.titre, ' | Emploi orthodontie'), description: desc, ogType: 'article',
       jsonld: [fil([['Accueil', '/'], ["Offres d'emploi", '/emploi'], [j.titre, ch]])], corps }),
       { lastmod: j.publie_le, freq: 'weekly', prio: '0.6' });
   }

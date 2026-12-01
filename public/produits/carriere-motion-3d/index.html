@@ -7,8 +7,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0F2B4D">
-<title>Carriere Motion 3D (Henry Schein Orthodonti… : fiche | OrthoConnect</title>
-<meta name="description" id="metaDescription" content="Carriere Motion 3D (Henry Schein Orthodontics) : Correction sagittale en début de traitement, avant la phase multiattache ou aligneurs. Barre rigide…">
+<title>Carriere Motion 3D Henry Schein Orthodontics | OrthoConnect</title>
+<meta name="description" id="metaDescription" content="Carriere Motion 3D (Henry Schein Orthodontics) : Correction sagittale en début de traitement, avant la phase. Fiche détaillée et demande de tarif.">
 <link rel="canonical" id="lienCanonique" href="https://orthoconnect.fr/produits/carriere-motion-3d">
 
 <!-- Partage social. Les robots des reseaux ne lancent pas le JavaScript :
@@ -18,8 +18,8 @@
 <meta property="og:site_name" content="OrthoConnect">
 <meta property="og:type" id="ogType" content="website">
 <meta property="og:url" id="ogUrl" content="https://orthoconnect.fr/produits/carriere-motion-3d">
-<meta property="og:title" id="ogTitre" content="Carriere Motion 3D (Henry Schein Orthodonti… : fiche | OrthoConnect">
-<meta property="og:description" id="ogDescription" content="Carriere Motion 3D (Henry Schein Orthodontics) : Correction sagittale en début de traitement, avant la phase multiattache ou aligneurs. Barre rigide…">
+<meta property="og:title" id="ogTitre" content="Carriere Motion 3D Henry Schein Orthodontics | OrthoConnect">
+<meta property="og:description" id="ogDescription" content="Carriere Motion 3D (Henry Schein Orthodontics) : Correction sagittale en début de traitement, avant la phase. Fiche détaillée et demande de tarif.">
 <meta property="og:image" content="https://orthoconnect.fr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3076,7 +3076,7 @@
 </style>
 <link rel="stylesheet" href="/assets/oc-app.css">
 <script src="/assets/oc-art.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Carriere Motion 3D","description":"Barre rigide collée de la canine à la première molaire, utilisée en début de traitement selon l'approche dite sagittal first. La force de distalisation est appliquée par des élastiques intermaxillaires tendus entre le crochet antérieur et la molaire mandibulaire. L'appui molaire à rotule autorise la version et la rotation de la première molaire maxillaire. Une version courte, allant de la première prémolaire à la première molaire, existe lorsque la canine ne peut pas servir d'appui.","category":"Correcteur de classe","brand":{"@type":"Brand","name":"Henry Schein Orthodontics"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Carriere Motion 3D","description":"Barre rigide collée de la canine à la première molaire, utilisée en début de traitement selon l'approche dite sagittal first. La force de distalisation est appliquée par des élastiques intermaxillaires tendus entre le crochet antérieur et la molaire mandibulaire. L'appui molaire à rotule autorise la version et la rotation de la première molaire maxillaire. Une version courte, allant de la première prémolaire à la première molaire, existe lorsque la canine ne peut pas servir d'appui.","inLanguage":"fr","about":{"@type":"Thing","name":"Carriere Motion 3D","description":"Correction sagittale en début de traitement, avant la phase multiattache ou aligneurs."}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://orthoconnect.fr/"},{"@type":"ListItem","position":2,"name":"Matériel","item":"https://orthoconnect.fr/produits"},{"@type":"ListItem","position":3,"name":"Carriere Motion 3D","item":"https://orthoconnect.fr/produits/carriere-motion-3d"}]}</script>
 <style>#seo-snapshot{display:none}</style>
 <noscript><style>#seo-snapshot{display:block;max-width:760px;margin:0 auto;padding:24px;font:16px/1.6 system-ui,sans-serif}.page{display:none!important}</style></noscript>
@@ -9607,33 +9607,13 @@ async function confirmerDemandeProduit() {
 // croiront.
 
 function ficheProduitJsonLd(p) {
-  const cat = categorieProduit(p.categorie);
-  const f = p.fournisseurs || null;
-
-  const fiche = { '@context': 'https://schema.org', '@type': 'Product', name: p.nom || '' };
-  if (p.presentation) fiche.description = p.presentation;
-  if (f && f.nom) fiche.brand = { '@type': 'Brand', name: f.nom };
-  if (cat || p.categorie) fiche.category = cat ? cat.libelle : p.categorie;
-
-  // Les memes champs que la fiche a l'ecran, dans le meme ordre, sans
-  // les vides. Le libelle, jamais la cle : additionalProperty se lit.
-  const champs = cat && Array.isArray(cat.champs) ? cat.champs : [];
-  const valeurs = p.caracteristiques || {};
-  const proprietes = [];
-
-  champs.forEach(ch => {
-    const v = valeurs[ch.cle];
-    if (!valeurRemplie(v)) return;
-    proprietes.push({
-      '@type': 'PropertyValue',
-      name: ch.libelle,
-      value: Array.isArray(v)
-        ? v.filter(x => String(x == null ? '' : x).trim() !== '').join(', ')
-        : String(v)
-    });
-  });
-
-  if (proprietes.length) fiche.additionalProperty = proprietes;
+  // Pas de type Product : Google l'exige avec un prix, un avis ou une note, que
+  // nous n'avons pas (tarif sur demande). WebPage ne produit aucune erreur.
+  const fiche = { '@context': 'https://schema.org', '@type': 'WebPage', name: p.nom || '', inLanguage: 'fr' };
+  const texte = p.presentation || p.accroche || '';
+  if (texte) fiche.description = texte;
+  fiche.about = { '@type': 'Thing', name: p.nom || '' };
+  if (texte) fiche.about.description = texte;
   return fiche;
 }
 

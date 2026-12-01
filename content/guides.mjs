@@ -40,7 +40,7 @@ export const guides = [
     slug: 'calendrier-congres-formations-orthodontie-2027',
     etiquette: 'Agenda',
     titre: 'Calendrier 2027 des congrès, salons et formations en orthodontie',
-    metaTitre: 'Congrès, salons et formations en orthodontie : calendrier 2027',
+    metaTitre: 'Congrès et formations en orthodontie : calendrier 2027',
     description:
       "Dates et lieux des congrès d'orthodontie 2027 (SFODF, CEO, EOS), de l'IDS de Cologne et des prochaines formations en France. Mis à jour au fil des annonces.",
     publie: '2026-12-01',
@@ -175,7 +175,7 @@ export const guides = [
     slug: 'comparer-cameras-intra-orales',
     etiquette: 'Matériel',
     titre: 'Caméras intra-orales : comment comparer iTero, TRIOS, Primescan et Medit',
-    metaTitre: 'Comparer les caméras intra-orales : iTero, TRIOS, Primescan, Medit',
+    metaTitre: 'Caméra intra-orale : comparatif iTero, TRIOS, Medit',
     description:
       "Poids, connectique, formats d'export, ouverture logicielle : le comparatif factuel de quatre caméras intra-orales et les questions à poser avant l'achat.",
     publie: '2026-12-01',
@@ -236,9 +236,9 @@ ${tableau({
     slug: 'comparer-systemes-aligneurs',
     etiquette: 'Matériel',
     titre: 'Systèmes d\'aligneurs : les critères pour comparer',
-    metaTitre: "Comparer les systèmes d'aligneurs : matériau, logiciel, attachements",
+    metaTitre: "Quel aligneur choisir ? Comparatif des systèmes",
     description:
-      "Invisalign, ClearCorrect, Spark, Smilers, SureSmile, Angel Aligner : matériau, logiciel de planification, mode de soumission et attachements, système par système.",
+      "Quel aligneur choisir ? Invisalign, ClearCorrect, Spark, Smilers, SureSmile, Angel Aligner : matériau, logiciel, soumission et attachements.",
     publie: '2026-12-01',
     maj: '2026-12-01',
     lecture: 6,
@@ -343,7 +343,7 @@ ${tableau({
     slug: 'education-fonctionnelle-myobrace-ef-line-froggymouth',
     etiquette: 'Matériel',
     titre: "Éducation fonctionnelle : Myobrace, EF Line, LM-Activator et Froggymouth",
-    metaTitre: 'Éducation fonctionnelle en orthodontie : comparer 4 dispositifs',
+    metaTitre: 'Éducation fonctionnelle : comparatif de 4 dispositifs',
     description:
       "Myobrace, EF Line, LM-Activator, Froggymouth : âge, port, matériau et association avec les appareils. Le comparatif factuel des dispositifs préfabriqués.",
     publie: '2026-12-01',
@@ -398,9 +398,9 @@ ${tableau({
     slug: 'logiciel-gestion-cabinet-orthodontie-orthalis-ortholeader',
     etiquette: 'Cabinet',
     titre: "Logiciel de gestion de cabinet d'orthodontie : Orthalis et Ortholeader",
-    metaTitre: "Logiciel de cabinet d'orthodontie : Orthalis ou Ortholeader ?",
+    metaTitre: "Logiciel de cabinet d'orthodontie : Orthalis ou Ortholeader",
     description:
-      "Modules, passerelles Doctolib, télétransmission, accords préalables : ce que couvrent Orthalis et Ortholeader, et les questions à poser avant de changer de logiciel.",
+      "Modules, passerelle Doctolib, télétransmission, accords préalables : ce que couvrent Orthalis et Ortholeader et les questions à poser avant de changer.",
     publie: '2026-12-01',
     maj: '2026-12-01',
     lecture: 5,
@@ -452,7 +452,7 @@ ${tableau({
     slug: 'logiciels-cephalometrie-dolphin-onyxceph-romexis',
     etiquette: 'Matériel',
     titre: 'Céphalométrie et imagerie : Dolphin, OnyxCeph et Romexis',
-    metaTitre: 'Logiciels de céphalométrie : Dolphin, OnyxCeph, Planmeca Romexis',
+    metaTitre: 'Logiciel de céphalométrie : Dolphin, OnyxCeph, Romexis',
     description:
       "Formats, hébergement, superpositions, modèle de licence : comparatif factuel de trois logiciels d'analyse céphalométrique et d'imagerie pour l'orthodontie.",
     publie: '2026-12-01',
