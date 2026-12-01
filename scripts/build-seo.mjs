@@ -239,8 +239,8 @@ ${f.prerequis ? `<h2>Public et prérequis</h2>${paragraphes(f.prerequis)}` : ''}
     const debut = `${p.nom}${f ? ` (${f.nom})` : ''} : ${p.accroche || p.presentation || ''}`;
     const desc = court(debut, 155 - cta.length - 1).replace(/…$/, '').replace(/[.\s]+$/, '') + '. ' + cta;
     const titreProduit = (() => {
-      const marque = f ? ` ${f.nom}` : '';
-      const genre = c?.libelle ? `, ${c.libelle.toLowerCase()}` : '';
+      const marque = f && !p.nom.toLowerCase().includes(f.nom.toLowerCase()) ? ` (${f.nom})` : '';
+      const genre = (c?.libelle_pluriel || c?.libelle) ? ` : ${(c.libelle_pluriel || c.libelle).toLowerCase()}` : '';
       for (const t of [`${p.nom}${marque}${genre} | OrthoConnect`, `${p.nom}${marque} | OrthoConnect`, `${p.nom} | OrthoConnect`]) if (t.length <= 60) return t;
       return `${court(p.nom, 44)} | OrthoConnect`;
     })();
