@@ -79,6 +79,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://orthoconnect.fr/guides/carriere-motion-3d-classe-ii-sagittal-first</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://orthoconnect.fr/guides/combien-orthodontistes-france</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -92,6 +98,24 @@
   </url>
   <url>
     <loc>https://orthoconnect.fr/guides/comparer-systemes-aligneurs</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://orthoconnect.fr/guides/education-fonctionnelle-myobrace-ef-line-froggymouth</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://orthoconnect.fr/guides/logiciel-gestion-cabinet-orthodontie-orthalis-ortholeader</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://orthoconnect.fr/guides/logiciels-cephalometrie-dolphin-onyxceph-romexis</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
