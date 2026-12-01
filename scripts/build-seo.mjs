@@ -155,7 +155,7 @@ const fil = (items) => ({
   itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGINE + p })),
 });
 
-const NAV = `<nav aria-label="Navigation principale"><a href="/">Accueil</a> · <a href="/formations">Formations</a> · <a href="/produits">Matériel</a> · <a href="/congres">Congrès</a> · <a href="/emploi">Emploi</a> · <a href="/carte">Carte</a> · <a href="/guides">Guides</a></nav>`;
+const NAV = `<nav aria-label="Navigation principale"><a href="/">Accueil</a> · <a href="/formations">Formations</a> · <a href="/produits">Matériel</a> · <a href="/congres">Congrès</a> · <a href="/emploi">Emploi</a> · <a href="/carte">Carte</a> · <a href="/guides">Articles</a></nav>`;
 const PIED = `<footer><p><a href="/mentions-legales">Mentions légales</a> · <a href="/cgu">Conditions d'utilisation</a> · <a href="/confidentialite">Confidentialité</a> · <a href="mailto:contact@orthoconnect.fr">contact@orthoconnect.fr</a></p></footer>`;
 const enveloppe = (contenu) => `${NAV}<main>${contenu}</main>${PIED}`;
 
@@ -322,7 +322,7 @@ ${data.categories.map((c) => {
       const l = data.produits.filter((p) => p.categorie === c.code);
       return l.length ? `<h2>${esc(c.libelle_pluriel || c.libelle)}</h2><ul>${l.map((p) => `<li><a href="/produits/${p.slug}">${esc(p.nom)}</a> · ${esc(fourn(p.fournisseur_id)?.nom || '')} : ${esc(p.accroche || '')}</li>`).join('')}</ul>` : '';
     }).join('')}
-<p>Guides : <a href="/guides/comparer-cameras-intra-orales">caméras intra-orales</a>, <a href="/guides/comparer-systemes-aligneurs">aligneurs</a>, <a href="/guides/brackets-autoligaturants-passifs-interactifs">brackets autoligaturants</a>.</p>`, '0.9');
+<p>Articles : <a href="/guides/comparer-cameras-intra-orales">caméras intra-orales</a>, <a href="/guides/comparer-systemes-aligneurs">aligneurs</a>, <a href="/guides/brackets-autoligaturants-passifs-interactifs">brackets autoligaturants</a>.</p>`, '0.9');
 
   hub('/congres', "Congrès et salons d'orthodontie | OrthoConnect",
     "Les congrès et salons d'orthodontie à venir : dates, villes, lieux et liens vers les sites officiels.",
@@ -355,13 +355,13 @@ ${data.categories.map((c) => {
         author: { '@type': 'Organization', name: 'OrthoConnect', url: ORIGINE },
         publisher: { '@type': 'Organization', name: 'OrthoConnect', logo: { '@type': 'ImageObject', url: `${ORIGINE}/favicon-512.png` } },
       },
-      fil([['Accueil', '/'], ['Guides', '/guides'], [g.titre, url]]),
+      fil([['Accueil', '/'], ['Articles', '/guides'], [g.titre, url]]),
     ];
     const html = pageGuide({
       chemin: url, titre: g.metaTitre || g.titre, description: g.description, ogType: 'article', jsonld: ld,
       main: `
 <header class="oc-entete"><div class="oc-entete__in">
-  <p class="oc-fil"><a href="/">Accueil</a> / <a href="/guides">Guides</a></p>
+  <p class="oc-fil"><a href="/">Accueil</a> / <a href="/guides">Articles</a></p>
   <span class="oc-etiquette">${esc(g.etiquette)}</span>
   <h1>${esc(g.titre)}</h1>
   <p class="oc-chapo">${esc(g.chapo)}</p>
@@ -378,13 +378,13 @@ ${data.categories.map((c) => {
   }
 
   ajouter('/guides', pageGuide({
-    chemin: '/guides', titre: "Guides pour orthodontistes | OrthoConnect",
+    chemin: '/guides', titre: "Articles et conseils pour orthodontistes | OrthoConnect",
     description: "Comparatifs de matériel, calendrier des congrès et chiffres de la profession : les guides d'OrthoConnect, sourcés et mis à jour.",
-    jsonld: [fil([['Accueil', '/'], ['Guides', '/guides']])],
+    jsonld: [fil([['Accueil', '/'], ['Articles', '/guides']])],
     main: `
 <header class="oc-entete"><div class="oc-entete__in">
-  <p class="oc-fil"><a href="/">Accueil</a> / Guides</p>
-  <h1>Guides pour les orthodontistes</h1>
+  <p class="oc-fil"><a href="/">Accueil</a> / Articles</p>
+  <h1>Articles et conseils</h1>
   <p class="oc-chapo">Comparatifs de matériel, calendrier des congrès, chiffres de la profession. Chaque guide cite ses sources et indique sa date de mise à jour.</p>
 </div></header>
 <div class="oc-suite" style="padding-top:36px"><div class="oc-cartes">${cartes.map((c) => carteHtml(c.g, c.url)).join('')}</div></div>`,
@@ -414,7 +414,7 @@ function pageGuide({ chemin, titre, description, ogType = 'website', jsonld = []
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/oc-pages.css">
 ${jsonld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
 </head>
@@ -422,7 +422,7 @@ ${jsonld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).jo
 <div class="oc-haut"><div class="oc-haut__in">
   <a class="oc-marque" href="/"><img src="/favicon-180.png" alt="" width="32" height="32"><span>Ortho<b>Connect</b></span></a>
   <nav class="oc-nav" aria-label="Navigation principale">
-    <a href="/formations">Formations</a><a href="/produits">Matériel</a><a href="/congres">Congrès</a><a href="/emploi">Emploi</a><a href="/carte">Carte</a><a href="/guides"${chemin.startsWith('/guides') ? ' aria-current="page"' : ''}>Guides</a>
+    <a href="/formations">Formations</a><a href="/produits">Matériel</a><a href="/congres">Congrès</a><a href="/emploi">Emploi</a><a href="/carte">Carte</a><a href="/guides"${chemin.startsWith('/guides') ? ' aria-current="page"' : ''}>Articles</a>
     <a class="oc-nav__cta" href="/mon-espace">Connexion</a>
   </nav>
 </div></div>
