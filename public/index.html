@@ -3426,9 +3426,12 @@
         </div>
       </div>
       <div class="oc-hero-visuel" id="lpApercu">
-        <div class="oc-hero-cadre oc-hero-carte" id="ocHeroCarte" role="img" aria-label="Carte de France des orthodontistes référencés"></div>
-        <div class="oc-carte-compteur"><b id="ocCarteTotal">&nbsp;</b><span>orthodontistes référencés partout en France</span></div>
-        <a class="btn btn-turquoise oc-carte-bouton" href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Explorer la carte</a>
+        <div class="oc-hero-haut">
+          <div class="oc-hero-cadre oc-hero-carte" id="ocHeroCarte" role="img" aria-label="Carte de France des orthodontistes référencés"></div>
+          <div class="oc-carte-compteur"><b id="ocCarteTotal">&nbsp;</b><span>orthodontistes référencés</span></div>
+          <a class="btn oc-carte-bouton" href="/carte" onclick="return lienInterne(event, () => showPage('carte'))">Explorer la carte</a>
+        </div>
+        <div class="oc-bientot" id="ocBientot" hidden></div>
       </div>
     </div>
   </section>
@@ -9403,17 +9406,16 @@ function renderDetailProduit(p) {
   const initiales = (nomFournisseur || p.nom || '').split(' ').filter(Boolean)
     .map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const tuileVisuel = visuel
-    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fiche-visuel-marque');this.replaceWith(document.createTextNode(this.alt))"></div>`
-    : `<div class="fiche-visuel fiche-visuel-marque">${esc(nomFournisseur || p.nom || '')}</div>`;
+    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer" onerror="this.closest('.fiche-visuel').remove()"></div>`
+    : '';
   const fait = (l, v) => valeurRemplie(v) ? `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>` : '';
   const lateral = `<div class="fiche-bref"><h3>En bref</h3><dl>`
-    + fait('Catégorie', cat ? cat.libelle : p.categorie) + fait('Fabricant', nomFournisseur)
     + fait('Production', p.pays_production) + fait('Marquage CE', p.marquage_ce)
-    + `</dl>${f && f.partenaire ? '<span class="badge badge-pro">Partenaire OrthoConnect</span>' : ''}</div>`;
+    + `</dl></div>`;
 
   const site = f ? urlHttp(f.site_url) : null;
   const secondaires = renderCoeurInteret('produit', p.id) + (site
-    ? `<a class="fiche-lien" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site de ${esc(nomFournisseur || 'du fournisseur')}</a>`
+    ? `<a class="fiche-lien" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site du fabricant</a>`
     : '');
 
   const lignes = lignesCaracteristiques(p, cat);
@@ -9672,17 +9674,18 @@ function renderProduitsDB(data) {
     <article class="produit-card" onclick="ouvrirProduit('${p.id}')">
       <div class="oc-carte-visuel oc-visuel-produit">${ocVisuelProduitHtml(p)}
         <span class="oc-etiquette">${esc(cat ? cat.libelle : p.categorie || '')}</span>
-        ${nomFournisseur ? `<span class="oc-carte-marque">${esc(nomFournisseur)}</span>` : ''}
-        <span class="oc-carte-coeur" onclick="event.stopPropagation()">${renderCoeurInteret('produit', p.id)}</span>
       </div>
       <div class="produit-body">
-        ${f && f.partenaire ? '<div><span class="badge badge-pro">Partenaire</span></div>' : ''}
+        ${urlHttp(p.visuel_url) && nomFournisseur ? `<div class="produit-brand-name">${esc(nomFournisseur)}</div>` : ''}
         <a class="produit-name produit-name-lien" href="${cheminProduit(p)}"
            onclick="event.preventDefault(); event.stopPropagation(); ouvrirProduit('${p.id}')">${esc(p.nom || '')}</a>
         <div class="produit-desc">${esc(p.presentation || '')}</div>
         ${renderCaracteristiques(p, cat)}
-        <button class="btn btn-outline btn-sm" style="margin:10px 0 18px; width:100%; justify-content:center"
-                onclick="event.stopPropagation(); requireAuth('accueil')">Demander une démo</button>
+        <div class="produit-pied">
+          <button class="btn btn-outline btn-sm"
+                  onclick="event.stopPropagation(); requireAuth('accueil')">Demander une démo</button>
+          ${renderCoeurInteret('produit', p.id)}
+        </div>
       </div>
     </article>`;
   }).join('');
@@ -12566,7 +12569,7 @@ function lpCarteProduit(p) {
         ${cat || p.categorie ? `<span class="oc-etiquette">${esc(cat ? cat.libelle : p.categorie)}</span>` : ''}</span>
       <span class="lp-carte-corps">
         <span class="lp-carte-titre">${esc(p.nom || '')}</span>
-        ${fournisseur ? `<span class="lp-carte-ligne">${esc(fournisseur)}</span>` : ''}
+        ${fournisseur && urlHttp(p.visuel_url) ? `<span class="lp-carte-ligne">${esc(fournisseur)}</span>` : ''}
         ${p.accroche ? `<span class="lp-carte-accroche">${esc(p.accroche)}</span>` : ''}
       </span>
     </a>`;
@@ -12663,8 +12666,25 @@ function ocCarteAccueil() {
   }).catch(() => { cadre.hidden = true; });
 }
 
+function ocBientot() {
+  const el = document.getElementById('ocBientot');
+  if (!el) return;
+  Promise.all([lpFormations().catch(() => []), lpCongres().catch(() => [])]).then(([f, c]) => {
+    const lignes = [];
+    const fs = f.filter(x => x.s).sort((a, b) => String(a.s.date_debut).localeCompare(String(b.s.date_debut)))[0];
+    if (fs) lignes.push(`<a class="lp-u-formations" href="${esc(cheminFormation(fs.f))}" onclick="return lienInterne(event, () => ouvrirFormation(${Number(fs.f.id)}))"><b>${esc(formatDate(fs.s.date_debut))}</b><span>${esc(fs.f.titre)}</span></a>`);
+    if (c[0]) lignes.push(`<a class="lp-u-congres" href="/congres" onclick="return lienInterne(event, () => showPage('congres'))"><b>${esc(c[0].sigle || 'Congrès')}</b><span>${esc(c[0].nom)}</span></a>`);
+    const o = jobsDB.filter(annonceActive)[0];
+    if (o) lignes.push(`<a class="lp-u-emploi" href="${esc(cheminAnnonce(o))}" onclick="return lienInterne(event, () => ouvrirAnnonce(${esc(JSON.stringify(o.id))}))"><b>Emploi</b><span>${esc(o.titre)}${o.ville ? ' · ' + esc(o.ville) : ''}</span></a>`);
+    if (!lignes.length) return;
+    el.innerHTML = '<h3>Prochainement</h3>' + lignes.join('');
+    el.hidden = false;
+  });
+}
+
 function ocRemplirLanding() {
   ocCarteAccueil();
+  ocBientot();
   const section = document.querySelector('.oc-defile-section');
   const piste = document.getElementById('ocDefilePiste');
   if (!section || !piste) return;
