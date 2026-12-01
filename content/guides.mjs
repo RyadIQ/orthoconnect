@@ -337,4 +337,220 @@ ${tableau({
 </div>`;
     },
   },
+
+  /* ─────────────────────────────────────────────────────────────── */
+  {
+    slug: 'education-fonctionnelle-myobrace-ef-line-froggymouth',
+    etiquette: 'Matériel',
+    titre: "Éducation fonctionnelle : Myobrace, EF Line, LM-Activator et Froggymouth",
+    metaTitre: 'Éducation fonctionnelle en orthodontie : comparer 4 dispositifs',
+    description:
+      "Myobrace, EF Line, LM-Activator, Froggymouth : âge, port, matériau et association avec les appareils. Le comparatif factuel des dispositifs préfabriqués.",
+    publie: '2026-12-01',
+    maj: '2026-12-01',
+    lecture: 5,
+    chapo:
+      "Quatre dispositifs préfabriqués pour rééduquer la langue, les lèvres et la ventilation chez l'enfant. Ils se ressemblent sur le papier, mais ne se portent pas du tout de la même façon.",
+    liens: ['/produits', '/produits/myobrace', '/produits/froggymouth'],
+    body: (ctx) => {
+      const P = ['myobrace', 'ef-line', 'lm-activator', 'froggymouth'].map((s) => ctx.prod(s));
+      const get = (p, k) => (p.caracteristiques?.[k] ? ctx.esc(listeOuvert(p.caracteristiques[k])) : PAS);
+      const entetes = P.map((p) => `<a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a><br><small>${ctx.esc(ctx.fourn(p.fournisseur_id)?.nom || '')}</small>`);
+      return `
+<h2>Le principe : un appareil prêt à l'emploi</h2>
+<p>Ces dispositifs reprennent des éléments des appareils fonctionnels classiques, comme la rampe linguale, l'élévateur ou les boucliers, sous une forme préfabriquée. Pas d'empreinte, pas de laboratoire : le praticien choisit une taille et lance le protocole. Le Froggymouth est à part, car il se porte entre les lèvres et non dans l'arcade.</p>
+
+<h2>Le comparatif en un coup d'œil</h2>
+${tableau({
+  legende: "Caractéristiques relevées sur les fiches OrthoConnect, d'après les documents des fabricants.",
+  colonnes: entetes,
+  lignes: [
+    ['Type', ...P.map((p) => get(p, 'type_dispositif'))],
+    ['Âge', ...P.map((p) => get(p, 'age'))],
+    ['Matériau', ...P.map((p) => get(p, 'materiau'))],
+    ['Tailles', ...P.map((p) => get(p, 'tailles'))],
+    ['Durée de port', ...P.map((p) => get(p, 'duree_port'))],
+    ['Association', ...P.map((p) => get(p, 'association'))],
+  ],
+})}
+
+<h2>Ce que le tableau montre</h2>
+<p><strong>Le rythme de port change tout.</strong> Le Myobrace, l'EF Line et le LM-Activator reposent sur un port nocturne, complété selon les cas par un port diurne. Le Froggymouth demande quinze minutes par jour, en une séance, et son fabricant précise qu'un port plus long n'apporte pas de bénéfice supplémentaire. Pour un enfant qui supporte mal un appareil la nuit, ce n'est pas la même conversation avec les parents.</p>
+<p><strong>Un seul des quatre se porte hors de l'arcade.</strong> Le Froggymouth reste compatible avec les bagues, les aligneurs et les plaques de Hawley, puisque le port est labial. Pour les trois autres, les fiches mentionnent l'association avec une rééducation myofonctionnelle et ne disent rien d'un port simultané avec un appareil multiattache : à vérifier auprès du fabricant.</p>
+<p><strong>L'âge ouvre ou ferme la porte.</strong> Le Froggymouth est utilisable dès 3 ans et jusque chez l'adulte selon son fabricant. L'EF Line et le LM-Activator visent la denture mixte, le Myobrace propose des gammes distinctes selon l'âge et l'indication.</p>
+
+<div class="oc-reserve">
+  <p>Les fiches décrivent ces dispositifs tels que les présentent leurs fabricants. L'efficacité clinique de l'éducation fonctionnelle fait l'objet de débats dans la littérature : ce guide compare des produits, pas des résultats de traitement.</p>
+</div>
+
+<h2>Trois questions avant de choisir</h2>
+<p>Quelle est l'indication : classe II, classe III, ventilation, interposition linguale ? Les versions diffèrent selon les gammes, l'EF Line en propose par exemple une pour la classe III. Quelle observance attendre de la famille : nuit entière ou quinze minutes bien tenues ? Et quel appareil le patient porte-t-il déjà, ce qui oriente vers le port labial ou vers la gouttière.</p>
+
+<div class="oc-sources">
+  <h2>Sources</h2>
+  <ul>${P.map((p) => `<li>Fiche OrthoConnect : <a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a>, établie d'après la documentation du fabricant.</li>`).join('')}</ul>
+</div>`;
+    },
+  },
+
+  /* ─────────────────────────────────────────────────────────────── */
+  {
+    slug: 'logiciel-gestion-cabinet-orthodontie-orthalis-ortholeader',
+    etiquette: 'Cabinet',
+    titre: "Logiciel de gestion de cabinet d'orthodontie : Orthalis et Ortholeader",
+    metaTitre: "Logiciel de cabinet d'orthodontie : Orthalis ou Ortholeader ?",
+    description:
+      "Modules, passerelles Doctolib, télétransmission, accords préalables : ce que couvrent Orthalis et Ortholeader, et les questions à poser avant de changer de logiciel.",
+    publie: '2026-12-01',
+    maj: '2026-12-01',
+    lecture: 5,
+    chapo:
+      "Un logiciel d'orthodontie n'est pas un logiciel dentaire avec une couche en plus. Les durées de traitement, les échéances et les accords préalables imposent une logique propre. Deux éditeurs français, comparés sur leurs fiches.",
+    liens: ['/produits', '/produits/orthalis', '/produits/ortholeader'],
+    body: (ctx) => {
+      const P = ['orthalis', 'ortholeader'].map((s) => ctx.prod(s));
+      const get = (p, k) => (p.caracteristiques?.[k] ? ctx.esc(listeOuvert(p.caracteristiques[k])) : PAS);
+      const entetes = P.map((p) => `<a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a><br><small>${ctx.esc(ctx.fourn(p.fournisseur_id)?.nom || '')}</small>`);
+      return `
+<h2>Pourquoi la spécialité change le logiciel</h2>
+<p>Un traitement d'orthodontie dure des mois, avec des rendez-vous multiples, des devis, des échéanciers et des demandes d'accord préalable à renouveler. Un logiciel généraliste gère mal cette durée. Les deux solutions ci-dessous sont conçues pour elle, et toutes deux sont éditées en France.</p>
+
+<h2>Le comparatif en un coup d'œil</h2>
+${tableau({
+  legende: "Caractéristiques relevées sur les fiches OrthoConnect, d'après les documents des éditeurs.",
+  colonnes: entetes,
+  lignes: [
+    ['Modules', ...P.map((p) => get(p, 'modules'))],
+    ['Spécificités orthodontie', ...P.map((p) => get(p, 'specificite_ortho'))],
+    ['Passerelles', ...P.map((p) => get(p, 'interoperabilite'))],
+    ['Télétransmission', ...P.map((p) => get(p, 'teletransmission'))],
+    ['Imagerie', ...P.map((p) => get(p, 'imagerie'))],
+  ],
+})}
+
+<h2>Ce que le tableau montre</h2>
+<p><strong>Deux philosophies.</strong> Orthalis ajoute au socle de gestion des modules cliniques, dont une analyse céphalométrique à tracés automatiques et un module de ventilation. Ortholeader met en avant la séparation entre l'administratif et le clinique : le secrétariat dispose de sa propre fenêtre, qui n'expose que les informations de gestion.</p>
+<p><strong>Les passerelles décident beaucoup.</strong> Les deux déclarent une passerelle avec Doctolib. Orthalis en annonce aussi avec Spark, DentalMonitoring et 3Shape, ce qui compte si votre flux d'aligneurs ou de suivi à distance passe par ces outils.</p>
+<p><strong>Les accords préalables sont automatisés des deux côtés.</strong></p>
+
+<h2>Cinq questions avant de changer</h2>
+<p>Qui récupère vos données actuelles, dans quel format et à quel coût ? La télétransmission est-elle incluse ou facturée par le prestataire tiers ? Que devient l'imagerie déjà stockée ? Combien de temps dure la formation de l'équipe, et sur quel poste ? Enfin, comment l'éditeur gère-t-il les mises à jour réglementaires, qui reviennent chaque année ?</p>
+
+<div class="oc-reserve">
+  <p>Les prix et les conditions de contrat ne sont pas publiés ici : ils dépendent du nombre de praticiens et de postes. Demandez un devis détaillé et comparez-le sur la durée.</p>
+</div>
+
+<div class="oc-sources">
+  <h2>Sources</h2>
+  <ul>${P.map((p) => `<li>Fiche OrthoConnect : <a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a>, établie d'après la documentation de l'éditeur.</li>`).join('')}</ul>
+</div>`;
+    },
+  },
+
+  /* ─────────────────────────────────────────────────────────────── */
+  {
+    slug: 'logiciels-cephalometrie-dolphin-onyxceph-romexis',
+    etiquette: 'Matériel',
+    titre: 'Céphalométrie et imagerie : Dolphin, OnyxCeph et Romexis',
+    metaTitre: 'Logiciels de céphalométrie : Dolphin, OnyxCeph, Planmeca Romexis',
+    description:
+      "Formats, hébergement, superpositions, modèle de licence : comparatif factuel de trois logiciels d'analyse céphalométrique et d'imagerie pour l'orthodontie.",
+    publie: '2026-12-01',
+    maj: '2026-12-01',
+    lecture: 5,
+    chapo:
+      "Tracé, superposition, volume CBCT, modèles numériques : trois logiciels venus des États-Unis, d'Allemagne et de Finlande, avec des logiques de licence et d'hébergement très différentes.",
+    liens: ['/produits', '/produits/dolphin-imaging', '/produits/onyxceph'],
+    body: (ctx) => {
+      const P = ['dolphin-imaging', 'onyxceph', 'planmeca-romexis'].map((s) => ctx.prod(s));
+      const get = (p, k) => (p.caracteristiques?.[k] ? ctx.esc(listeOuvert(p.caracteristiques[k])) : PAS);
+      const entetes = P.map((p) => `<a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a><br><small>${ctx.esc(ctx.fourn(p.fournisseur_id)?.nom || '')}</small>`);
+      return `
+<h2>Trois approches de la même question</h2>
+<p>Tous les trois permettent le tracé céphalométrique et travaillent avec des modèles numériques. Ils se distinguent par ce qu'on peut y ajouter, par la place qu'ils prennent dans le cabinet et par la façon dont ils communiquent avec le reste de la chaîne numérique.</p>
+
+<h2>Le comparatif en un coup d'œil</h2>
+${tableau({
+  legende: "Caractéristiques relevées sur les fiches OrthoConnect, d'après les documents des éditeurs.",
+  colonnes: entetes,
+  lignes: [
+    ['Éditeur (pays)', ...P.map((p) => get(p, 'editeur_pays'))],
+    ['Usage', ...P.map((p) => get(p, 'usage'))],
+    ['Formats', ...P.map((p) => get(p, 'formats'))],
+    ['Hébergement', ...P.map((p) => get(p, 'hebergement'))],
+    ['Superposition', ...P.map((p) => get(p, 'superposition'))],
+    ['Interopérabilité', ...P.map((p) => get(p, 'interoperabilite'))],
+    ['Licence et poste', ...P.map((p) => get(p, 'modele_eco'))],
+  ],
+})}
+
+<h2>Ce que le tableau montre</h2>
+<p><strong>OnyxCeph mise sur la bibliothèque d'analyses.</strong> Sa fiche annonce plus d'une cinquantaine d'analyses céphalométriques, avec des données stockées localement et plusieurs niveaux de licence, achat définitif ou licence annuelle. Il fonctionne sous Windows uniquement.</p>
+<p><strong>Romexis couvre le 3D le plus largement.</strong> Superposition de deux volumes CBCT, conversion d'un volume DICOM en modèle surfacique exportable en STL, export vers 3Shape et exocad, et choix entre hébergement local et service de transfert d'images. Le module de céphalométrie et la partie CFAO restent sous Windows.</p>
+<p><strong>Dolphin se distingue par son ouverture.</strong> Il accepte les fichiers de toute caméra ou scanner qui exporte en STL ou en OBJ, et propose des superpositions céphalométriques d'évolution ainsi qu'une simulation de traitement en vue latérale. Sa base de données est locale.</p>
+
+<h2>Questions à poser avant de choisir</h2>
+<p>Travaillez-vous sur Mac ? Deux des trois ne conviennent alors pas à tous les modules. Voulez-vous partager des images avec un confrère ou un radiologue : un service de transfert intégré change la donne. Enfin, vos volumes CBCT proviennent-ils d'un seul appareil, ou de plusieurs centres d'imagerie ?</p>
+
+<div class="oc-reserve">
+  <p>Les fiches décrivent les logiciels tels que les présentent leurs éditeurs. La précision comparée des analyses relève de la littérature scientifique : ce guide ne la tranche pas.</p>
+</div>
+
+<div class="oc-sources">
+  <h2>Sources</h2>
+  <ul>${P.map((p) => `<li>Fiche OrthoConnect : <a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a>, établie d'après la documentation de l'éditeur.</li>`).join('')}</ul>
+</div>`;
+    },
+  },
+
+  /* ─────────────────────────────────────────────────────────────── */
+  {
+    slug: 'carriere-motion-3d-classe-ii-sagittal-first',
+    etiquette: 'Matériel',
+    titre: 'Carriere Motion 3D : corriger la classe II en début de traitement',
+    metaTitre: 'Carriere Motion 3D : principe, ancrage, protocole et durée',
+    description:
+      "Barre rigide collée, élastiques intermaxillaires, ancrage mandibulaire : comment fonctionne le Carriere Motion 3D et ce que disent les protocoles publiés.",
+    publie: '2026-12-01',
+    maj: '2026-12-01',
+    lecture: 4,
+    chapo:
+      "L'approche « sagittal first » corrige d'abord l'occlusion molaire et canine, puis passe à l'alignement. Le Carriere Motion 3D en est l'un des appareils les plus connus. Ce que dit la fiche, point par point.",
+    liens: ['/produits', '/produits/carriere-motion-3d'],
+    body: (ctx) => {
+      const p = ctx.prod('carriere-motion-3d');
+      const c = (k) => (p.caracteristiques?.[k] ? ctx.esc(listeOuvert(p.caracteristiques[k])) : PAS);
+      return `
+<h2>Le principe</h2>
+<p>${ctx.esc(p.presentation || '')}</p>
+
+<h2>Les caractéristiques de la fiche</h2>
+${tableau({
+  legende: "Caractéristiques relevées sur la fiche OrthoConnect, d'après les documents du fabricant et les protocoles publiés.",
+  colonnes: ['Carriere Motion 3D'],
+  lignes: [
+    ['Correction', c('correction')],
+    ['Tailles', c('tailles')],
+    ['Ancrage', c('ancrage')],
+    ['Protocole', c('protocole')],
+    ['Durée de la phase', c('duree')],
+    ['Suite du traitement', c('association')],
+  ],
+})}
+
+<h2>Ce qu'il faut retenir en pratique</h2>
+<p><strong>L'ancrage mandibulaire n'est pas optionnel.</strong> La force de distalisation passe par des élastiques tendus entre le crochet antérieur et la molaire mandibulaire : sans ancrage, l'arcade inférieure en paie le prix. Les protocoles publiés décrivent plusieurs solutions, de la gouttière de type Essix modifiée à l'ancrage osseux.</p>
+<p><strong>La durée annoncée est une fourchette.</strong> Les séries publiées rapportent des phases allant d'environ 5 à environ 12 mois selon les échantillons. Cela dépend du cas, de la coopération du patient et de l'ancrage retenu.</p>
+<p><strong>Ce n'est qu'une phase.</strong> L'appareil est suivi d'une phase multiattache ou d'aligneurs. Des associations avec des aligneurs actifs sur l'arcade opposée sont décrites dans la littérature.</p>
+
+<div class="oc-reserve">
+  <p>Les données viennent de la fiche, établie d'après le fabricant et des séries publiées. Elles ne remplacent pas la lecture des articles originaux ni une formation à la technique avant de l'adopter.</p>
+</div>
+
+<div class="oc-sources">
+  <h2>Sources</h2>
+  <ul><li>Fiche OrthoConnect : <a href="${sourceFiche(p)}">${ctx.esc(p.nom)}</a>, établie d'après la documentation du fabricant et les protocoles publiés.</li></ul>
+</div>`;
+    },
+  },
 ];
