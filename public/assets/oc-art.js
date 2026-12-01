@@ -1,43 +1,36 @@
-/* Visuels d'OrthoConnect : photo du produit quand elle est en base,
-   sinon une tuile sobre au nom de la marque. Aucun dessin. */
+/* Visuels d'OrthoConnect : photos d'ambiance par thème, photo du produit
+   quand elle est en base, sinon une tuile au nom de la marque. */
 (function () {
   'use strict';
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function http(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+  var U = function (id, w) { return 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 800) + '&q=65&auto=format&fit=crop'; };
+  var P = {
+    aligneur: '1609840114035-3c981b782dfe', modele: '1777446899714-c26de766dffd', bagues: '1720685193964-4529228a33c1',
+    scan: '1600170311833-c2cf5280ce49', radio: '1588776814546-1ffcf47267a5', salle: '1643660527098-559f89e45a92',
+    scene: '1587825140708-dfaf72ae4b04', mains: '1564420228450-d9a5bc8d6565', gouttiere: '1598256989809-394fa4f6cd26',
+    examen: '1663755489920-5e09f66d011a'
+  };
+  var CAT = { aligneurs: 'aligneur', brackets: 'bagues', cameras: 'scan', logiciels_ortho: 'radio', logiciels_gestion: 'scan',
+    correcteurs_classe: 'modele', education_fonctionnelle: 'mains' };
+  var FORM = ['bagues', 'modele', 'gouttiere', 'aligneur', 'examen', 'mains'];
+  window.ocPhoto = function (cle, w) { return U(P[cle] || P.bagues, w); };
+  window.ocPhotoCategorie = function (code, w) { return U(P[CAT[code] || 'bagues'], w); };
+  window.ocPhotoFormation = function (id, w) { return U(P[FORM[Math.abs(Number(id) || 0) % FORM.length]], w); };
 
-  // p : un produit du catalogue (visuel_url, nom, fournisseurs.nom)
-  window.ocVisuelProduit = function (p) {
-    var url = http(p && p.visuel_url);
-    var marque = p && p.fournisseurs && p.fournisseurs.nom ? p.fournisseurs.nom : '';
-    if (url) {
-      return '<img class="oc-produit-img" src="' + esc(url) + '" alt="' + esc((p && p.nom) || '') + '" loading="lazy" referrerpolicy="no-referrer"'
-        + ' onerror="this.replaceWith(ocTuileMarque(this.dataset.marque))" data-marque="' + esc(marque) + '">';
-    }
-    return window.ocTuileMarque(marque || (p && p.nom) || '');
-  };
-  window.ocTuileMarque = function (marque) {
-    var d = document.createElement('span');
-    d.className = 'oc-tuile-marque';
-    d.textContent = marque;
-    return d;
-  };
-  // La même chose en HTML, pour les gabarits en chaîne de caractères.
-  var ancienne = window.ocVisuelProduit;
+  function tuile(marque) { return '<span class="oc-tuile-marque">' + esc(marque) + '</span>'; }
   window.ocVisuelProduitHtml = function (p) {
     var url = http(p && p.visuel_url);
-    var marque = p && p.fournisseurs && p.fournisseurs.nom ? p.fournisseurs.nom : '';
-    if (url) {
-      return '<img class="oc-produit-img" src="' + esc(url) + '" alt="' + esc((p && p.nom) || '') + '" loading="lazy" referrerpolicy="no-referrer"'
-        + ' onerror="var s=document.createElement(\'span\');s.className=\'oc-tuile-marque\';s.textContent=this.dataset.marque;this.replaceWith(s)" data-marque="' + esc(marque) + '">';
-    }
-    return '<span class="oc-tuile-marque">' + esc(marque || (p && p.nom) || '') + '</span>';
+    var marque = p && p.fournisseurs && p.fournisseurs.nom ? p.fournisseurs.nom : ((p && p.nom) || '');
+    var fond = 'style="--photo:url(' + window.ocPhotoCategorie(p && p.categorie, 700) + ')"';
+    var contenu = url
+      ? '<img class="oc-produit-img" src="' + esc(url) + '" alt="' + esc((p && p.nom) || '') + '" loading="lazy" referrerpolicy="no-referrer"'
+        + ' onerror="var s=document.createElement(\'span\');s.className=\'oc-tuile-marque\';s.textContent=this.dataset.marque;this.replaceWith(s)" data-marque="' + esc(marque) + '">'
+      : tuile(marque);
+    return '<span class="oc-pv" ' + fond + '>' + contenu + '</span>';
   };
-  void ancienne;
-
-  var COULEURS = ['#00727E', '#2F4E8F', '#3F7D5C', '#8F5E10'];
-  // Une formation : aplat de couleur, nom de l'organisme.
   window.ocVisuelFormation = function (f, organisme) {
-    var c = COULEURS[Math.abs(Number(f && f.id) || 0) % COULEURS.length];
-    return '<span class="oc-tuile-organisme" style="background:' + c + '">' + esc(organisme || '') + '</span>';
+    var cl = ['t1', 't2', 't3', 't4'][Math.abs(Number(f && f.id) || 0) % 4];
+    return '<span class="oc-tuile-organisme ' + cl + '" style="--photo:url(' + window.ocPhotoFormation(f && f.id, 700) + ')"><span>' + esc(organisme || '') + '</span></span>';
   };
 })();
