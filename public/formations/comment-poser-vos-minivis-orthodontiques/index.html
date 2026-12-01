@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://uiotjxqpitikkkiihupu.supabase.co" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OrthoConnect","url":"https://orthoconnect.fr","logo":"https://orthoconnect.fr/favicon-512.png","email":"contact@orthoconnect.fr"}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@900&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -3429,9 +3429,8 @@
   <section class="lp-hero">
     <div class="container lp-hero-grille">
       <div>
-        <div class="oc-sur-titre">Pour les orthodontistes en France</div>
         <h1>Se former, s'équiper, recruter, <em>entre confrères.</em></h1>
-        <p class="lp-hero-sous">Les formations, le matériel, les congrès et les postes de l'orthodontie, réunis au même endroit et vérifiés avant publication.</p>
+        <p class="lp-hero-sous">Formations, produits, congrès et postes en orthodontie : tout ce qu'il faut à un cabinet, au même endroit.</p>
         <div class="lp-recherche landing-visiteur" id="lpRecherche">
           <label class="lp-recherche-label" for="lpRechercheNom">Orthodontiste ? Retrouvez votre fiche</label>
           <div class="lp-recherche-champ">
@@ -3448,20 +3447,18 @@
           <a class="btn btn-outline-white" href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Voir les formations</a>
         </div>
       </div>
-      <div class="oc-hero-visuel" id="lpApercu" aria-hidden="true">
-        <div class="oc-hero-cadre" id="ocHeroCadre"></div>
-        <div class="oc-flottante oc-flottante-1 lp-u-formations lp-mini" id="lpMiniFormation"><span class="lp-squelette" style="height:48px;width:180px"></span></div>
-        <div class="oc-flottante oc-flottante-2 lp-u-produits lp-mini" id="lpMiniProduit"><span class="lp-squelette" style="height:48px;width:180px"></span></div>
-      </div>
     </div>
   </section>
 
   <section class="oc-defile-section" aria-label="À la une sur OrthoConnect">
     <div class="container oc-defile-titre">
       <h2>À la une sur OrthoConnect</h2>
-      <a href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">Tout le catalogue &rarr;</a>
+      <div class="oc-fleches">
+        <button type="button" class="oc-fleche" id="ocPrec" aria-label="Précédent">&#8249;</button>
+        <button type="button" class="oc-fleche" id="ocSuiv" aria-label="Suivant">&#8250;</button>
+      </div>
     </div>
-    <div class="oc-defile" id="ocDefile"><div class="oc-defile-piste" id="ocDefilePiste"></div></div>
+    <div class="container"><div class="oc-defile" id="ocDefile" tabindex="0"><div class="oc-defile-piste" id="ocDefilePiste"></div></div></div>
   </section>
 
   <section class="lp-chiffres" aria-label="OrthoConnect en chiffres" id="lpChiffres">
@@ -3479,22 +3476,18 @@
   <section class="oc-rubriques" id="rubriques" aria-labelledby="rubTitre">
     <div class="container">
       <h2 id="rubTitre">Tout ce qu'il faut à un cabinet d'orthodontie.</h2>
-      <p class="oc-rubriques-intro">Quatre rubriques, une seule logique : des informations relevées et vérifiées, sans tarif ni nom de cabinet affichés aux visiteurs non inscrits.</p>
+      <p class="oc-rubriques-intro">Quatre rubriques pour s'informer, comparer et recruter.</p>
       <div class="oc-rubriques-grille">
         <a class="oc-rubrique lp-u-formations" href="/formations" onclick="return lienInterne(event, () => showPage('formations'))">
-          <div class="oc-carte-visuel" id="ocRubArtF"></div>
           <div class="oc-rubrique-corps"><h3>Formations</h3><p>Aligneurs, ONM, biomécanique, autoligaturants : organismes, dates et sessions à venir.</p><span class="oc-rubrique-lien">Voir les formations &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-produits" href="/produits" onclick="return lienInterne(event, () => showPage('produits'))">
-          <div class="oc-carte-visuel" id="ocRubArtP"></div>
           <div class="oc-rubrique-corps"><h3>Produits</h3><p>Aligneurs, brackets, caméras intra-orales, logiciels : leurs caractéristiques côte à côte.</p><span class="oc-rubrique-lien">Comparer les produits &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-congres" href="/congres" onclick="return lienInterne(event, () => showPage('congres'))">
-          <div class="oc-carte-visuel" id="ocRubArtC"></div>
           <div class="oc-rubrique-corps"><h3>Congrès</h3><p>SFODF, CEO, EOS : les rendez-vous de l'année avec leurs dates et leurs lieux.</p><span class="oc-rubrique-lien">Voir le calendrier &rarr;</span></div>
         </a>
         <a class="oc-rubrique lp-u-emploi" href="/emploi" onclick="return lienInterne(event, () => showPage('emploi'))">
-          <div class="oc-carte-visuel" id="ocRubArtE"></div>
           <div class="oc-rubrique-corps"><h3>Emploi</h3><p>Collaborations, remplacements, assistanat : les annonces de cabinets, publiées avec leur accord.</p><span class="oc-rubrique-lien">Voir les offres &rarr;</span></div>
         </a>
       </div>
@@ -3769,7 +3762,6 @@
     <div class="footer-bottom">
       <span>© 2026 OrthoConnect · orthoconnect.fr</span>
       <span>Indépendant de tout syndicat et de toute société savante</span>
-      <span>Photos : Benyamin Bohlouli, Harold Hisona (Unsplash)</span>
     </div>
   </footer>
 </div>
@@ -9282,7 +9274,7 @@ function renderFormationsDB(data) {
     const init = String(orga || '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
     return `
     <article class="formation-card" onclick="ouvrirFormation(${f.id})">
-      <div class="oc-carte-visuel">${ocArtFormation(Number(f.id))}
+      <div class="oc-carte-visuel">${ocVisuelFormation(f, orga)}
         <span class="oc-etiquette">${f.format === 'presentiel' ? 'Présentiel' : f.format === 'distanciel' ? 'Distanciel' : 'Hybride'}</span>
         ${f.dpc ? '<span class="oc-etiquette oc-etiquette-dpc">DPC éligible</span>' : ''}
         ${init ? `<span class="oc-mono" aria-hidden="true">${esc(init)}</span>` : ''}
@@ -9428,8 +9420,8 @@ function renderDetailProduit(p) {
   const initiales = (nomFournisseur || p.nom || '').split(' ').filter(Boolean)
     .map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const tuileVisuel = visuel
-    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}"></div>`
-    : `<div class="fiche-visuel" aria-hidden="true">${ocArtProduit(p.categorie)}</div>`;
+    ? `<div class="fiche-visuel"><img src="${esc(visuel)}" alt="${esc(p.nom || '')}" referrerpolicy="no-referrer"></div>`
+    : '';
 
   const site = f ? urlHttp(f.site_url) : null;
   const secondaires = renderCoeurInteret('produit', p.id) + (site
@@ -9691,7 +9683,7 @@ function renderProduitsDB(data) {
     const nomFournisseur = f ? (f.nom || '') : '';
     return `
     <article class="produit-card" onclick="ouvrirProduit('${p.id}')">
-      <div class="oc-carte-visuel">${ocArtProduit(p.categorie)}
+      <div class="oc-carte-visuel oc-visuel-produit">${ocVisuelProduitHtml(p)}
         <span class="oc-etiquette">${esc(cat ? cat.libelle : p.categorie || '')}</span>
         ${nomFournisseur ? `<span class="oc-carte-marque">${esc(nomFournisseur)}</span>` : ''}
         <span class="oc-carte-coeur" onclick="event.stopPropagation()">${renderCoeurInteret('produit', p.id)}</span>
@@ -10032,7 +10024,6 @@ function renderDetailFormation(f, sections, sessions) {
     pastilles,
     titre: f.titre,
     source: nomOrganisme(f),
-    visuel: `<div class="fiche-visuel" aria-hidden="true">${ocArtFormation(Number(f.id))}</div>`,
     infos,
     action,
     secondaires,
@@ -12567,7 +12558,7 @@ function lpCarteFormation({ f, s }, rang) {
   const organisme = nomOrganisme(f);
   const init = String(organisme || '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   return `<a class="lp-carte lp-u-formations" href="${esc(cheminFormation(f))}" onclick="return lienInterne(event, () => ouvrirFormation(${Number(f.id)}))">
-      <span class="oc-carte-visuel">${ocArtFormation(Number(f.id))}
+      <span class="oc-carte-visuel">${ocVisuelFormation(f, organisme)}
         ${LP_FORMATS[f.format] ? `<span class="oc-etiquette">${esc(LP_FORMATS[f.format])}</span>` : ''}
         ${init ? `<span class="oc-mono" aria-hidden="true">${esc(init)}</span>` : ''}</span>
       <span class="lp-carte-corps">
@@ -12582,7 +12573,7 @@ function lpCarteProduit(p) {
   const cat = categorieProduit(p.categorie);
   const fournisseur = p.fournisseurs && p.fournisseurs.nom;
   return `<a class="lp-carte lp-u-produits" href="${esc(cheminProduit(p))}" onclick="return lienInterne(event, () => ouvrirProduit(${esc(JSON.stringify(String(p.id)))}))">
-      <span class="oc-carte-visuel">${ocArtProduit(p.categorie)}
+      <span class="oc-carte-visuel oc-visuel-produit">${ocVisuelProduitHtml(p)}
         ${cat || p.categorie ? `<span class="oc-etiquette">${esc(cat ? cat.libelle : p.categorie)}</span>` : ''}</span>
       <span class="lp-carte-corps">
         <span class="lp-carte-titre">${esc(p.nom || '')}</span>
@@ -12648,22 +12639,6 @@ function compterJusqua(cibles) {
 // Les deux mini-cartes du hero, sur grand écran seulement : la première
 // formation et le premier produit des catalogues déjà en mémoire. Aucune
 // lecture de plus au chargement.
-function remplirApercuLanding() {
-  const mini = (id, type, titre, ligne) => {
-    const el = document.getElementById(id);
-    if (!titre) { el.hidden = true; return false; }
-    el.innerHTML = `<div class="lp-mini-type">${esc(type)}</div><div class="lp-mini-titre">${esc(titre)}</div>`
-      + (ligne ? `<div class="lp-mini-ligne">${esc(ligne)}</div>` : '');
-    return true;
-  };
-  const f = formationsDB[0], p = lpProduits()[0];
-  const montres = [
-    mini('lpMiniFormation', 'Formation', f && f.titre, f && nomOrganisme(f)),
-    mini('lpMiniProduit', 'Produit', p && p.nom, p && p.fournisseurs && p.fournisseurs.nom)
-  ];
-  if (!montres.some(Boolean)) document.getElementById('lpApercu').hidden = true;
-}
-
 function allerRechercheLanding() {
   const bloc = document.getElementById('lpRecherche');
   bloc.scrollIntoView({ behavior: LP_MOUVEMENT_REDUIT.matches ? 'auto' : 'smooth', block: 'center' });
@@ -12674,25 +12649,6 @@ function allerRechercheLanding() {
 // Tout vient des catalogues déjà chargés ; sans données, le bandeau reste vide
 // et se masque.
 function ocRemplirLanding() {
-  const poser = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-  const photo = (id, url, alt, classe, repli) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = repli;
-    const img = new Image();
-    img.className = 'oc-photo' + (classe ? ' ' + classe : '');
-    img.alt = alt;
-    img.decoding = 'async';
-    img.onload = () => { el.innerHTML = ''; el.appendChild(img); };
-    img.src = url;
-  };
-  photo('ocHeroCadre', 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=75&auto=format&fit=crop',
-    "Salle de soins d'un cabinet d'orthodontie", '', ocArtProduit('aligneurs'));
-  poser('ocRubArtF', ocArtFormation(0));
-  photo('ocRubArtP', 'https://images.unsplash.com/photo-1777446899714-c26de766dffd?w=700&q=70&auto=format&fit=crop',
-    'Modèle dentaire avec brackets', 'oc-photo-braces', ocArtProduit('brackets'));
-  poser('ocRubArtC', ocArtProduit('congres'));
-  poser('ocRubArtE', ocArtProduit('emploi'));
   const section = document.querySelector('.oc-defile-section');
   const piste = document.getElementById('ocDefilePiste');
   if (!section || !piste) return;
@@ -12707,11 +12663,21 @@ function ocRemplirLanding() {
         section.hidden = true;
         return;
       }
-      const liste = mix.concat(mix.length < 8 ? mix : []);
-      piste.innerHTML = liste.join('') + liste.join('');
-      piste.querySelectorAll('a')[liste.length] && piste.querySelectorAll('a').forEach((a, i) => { if (i >= liste.length) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); } });
+      piste.innerHTML = mix.join('');
+      ocBrancherDefile();
     });
   monter();
+}
+
+// Flèches du carrousel : on fait glisser d'une largeur visible.
+function ocBrancherDefile() {
+  const d = document.getElementById('ocDefile');
+  if (!d || d.dataset.pret) return;
+  d.dataset.pret = '1';
+  const pas = (sens) => d.scrollBy({ left: sens * Math.max(280, d.clientWidth * 0.85), behavior: LP_MOUVEMENT_REDUIT.matches ? 'auto' : 'smooth' });
+  document.getElementById('ocPrec').onclick = () => pas(-1);
+  document.getElementById('ocSuiv').onclick = () => pas(1);
+  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') pas(1); if (e.key === 'ArrowLeft') pas(-1); });
 }
 
 // Une seule mise en place par chargement de la page.
@@ -12733,7 +12699,7 @@ function ouvrirLanding() {
   }
   remplirChiffresLanding();
   ocRemplirLanding();
-  if (window.matchMedia('(min-width: 900px)').matches) remplirApercuLanding();
+  if (window.matchMedia('(min-width: 900px)').matches) 
 
   const sections = document.querySelectorAll('#page-landing .lp-apparait');
   if (!('IntersectionObserver' in window)) return;
@@ -15787,7 +15753,7 @@ const CHEMINS_PAGE = {
 const META_PAGES = {
   landing: {
     titre: 'OrthoConnect | Formations, matériel et postes en orthodontie',
-    description: "La plateforme des orthodontistes : formations DPC vérifiées, comparatif de matériel et offres d'emploi en ODF."
+    description: "La plateforme des orthodontistes : formations DPC, comparatif de produits et offres d'emploi en ODF."
   },
   formations: {
     titre: 'Formations en orthodontie et DPC | OrthoConnect',
